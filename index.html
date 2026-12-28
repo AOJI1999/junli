@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#164d42">
+<meta name="description" content="军事理论复习题库，含 20 道单选题、10 道多选题和 20 道判断题。支持随机练习、背题速览、错题重练和收藏。">
+<title>军事理论题库 · 军理自习室</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 44'%3E%3Cpath fill='%23145044' d='M20 0 39 7v14q0 13-19 23Q1 34 1 21V7Z'/%3E%3Cpath fill='%23ffe09a' d='m20 6 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z'/%3E%3C/svg%3E">
+<script>try{if(localStorage.getItem('junli-night')==='1')document.documentElement.dataset.theme='night'}catch(e){}</script>
+<style>*{box-sizing:border-box}
+:root{color-scheme:light;--canvas:#f3f6f4;--paper:#fff;--ink:#1d2f2c;--text:#344641;--soft:#5e736f;--weak:#788983;--line:#e1e9e5;--fill:#f3f6f5;--pale:#e4f3ec;--green:#14624e;--solid:#17634f;--press:#104f3e;--bright:#238267;--ring:#9bceba;--wrong:#bf4739;--rose:#fff0ec;--redline:#e8b4ac;--gold:#a16813;--warm:#fff5de;--shadow:0 3px 12px #18332804,0 1px 3px #18332804;--radius:18px;font:15px/1.6 "Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+:root[data-theme=night]{color-scheme:dark;--canvas:#0e1918;--paper:#172725;--ink:#eaf4ef;--text:#d6e4df;--soft:#afc3bc;--weak:#93aaa2;--line:#314742;--fill:#213532;--pale:#1d4237;--green:#95e2c2;--solid:#216e57;--press:#278367;--bright:#68cfa5;--ring:#418969;--wrong:#ffa59b;--rose:#462d2c;--redline:#844c43;--gold:#f4cd7b;--warm:#45371e;--shadow:none}
+body,h1,h2,h3,p{margin:0}
+body{background:var(--canvas);color:var(--text);min-width:300px}
+button,input,select{font:inherit;color:inherit}a{text-decoration:none;color:inherit}
+button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:none;padding:0;border:none;white-space:nowrap;line-height:1.4;touch-action:manipulation}
+button:disabled{opacity:.47;cursor:default}
+button,select,a,input{-webkit-tap-highlight-color:transparent;transition:background-color .14s,border-color .14s,color .14s}
+:focus-visible{outline:3px solid var(--bright);outline-offset:3px}
+svg{display:block;flex-shrink:0}.i{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+.wrap{width:min(1120px,calc(100% - 80px));margin:0 auto}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.top,.brand,nav,.tools,.hero,.hero p,.row,.inline,.foot,.navBtns,.mode,.qmeta,.sideTitle,.stats,.searchbox,.keyhelp,.labelLine,.reviewTools,.reviewHead{display:flex;align-items:center}
+.top{height:72px;justify-content:space-between;gap:30px}
+.brand{gap:10px;font-size:21px;letter-spacing:.4px;font-weight:750;color:var(--ink);white-space:nowrap}
+nav{align-self:stretch;gap:clamp(22px,3vw,42px);margin-right:4%}
+nav button{position:relative;font-size:15.5px;font-weight:500;color:var(--soft);height:100%}
+nav button.on{color:var(--green);font-weight:700}
+nav button.on:after{position:absolute;bottom:-1px;border-radius:3px;content:"";height:3px;background:var(--green);left:0;right:0}
+nav .i{width:18px;height:18px}
+.badge{font:600 11px/19px "Segoe UI",sans-serif;background:var(--fill);padding:0 6px;border-radius:8px;min-width:19px;color:var(--soft)}
+.tools{gap:10px}.icon{width:39px;height:39px;border-radius:50%;color:var(--text)}.tools .i{width:21px;height:21px}
+.hero{position:relative;isolation:isolate;background:#16473e;border-radius:var(--radius);overflow:hidden;min-height:144px;color:#fff;margin:24px 0 22px;padding:26px 36px}
+#panorama{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+h1{font-size:32px;letter-spacing:1.6px;font-weight:700;line-height:1.35}
+.hero p{font-size:14px;letter-spacing:.3px;gap:13px;margin-top:12px;color:#e1eee6}
+.hero p span{border-left:1px solid #cadbd780;height:13px}.hero p i{width:3px;height:3px;background:#b3c9bd;border-radius:50%}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 314px;gap:22px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+.practice{display:flex;flex-direction:column;align-self:stretch}
+#toolbar{padding:16px 28px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;justify-content:space-between}
+.mode{background:var(--fill);padding:4px;border-radius:11px;gap:3px}
+.mode button,.reviewFilters button{color:var(--soft);font-size:14px;min-height:34px;padding:0 15px;border-radius:8px;gap:6px}
+.mode button.on,.reviewFilters .on{font-weight:650;color:var(--green);background:var(--paper);box-shadow:0 1px 4px #153c3220}
+.mode .i,.pickType .i,.btn .i,.quiet .i,.save .i,.cardButton .i{width:17px;height:17px}
+.pickType{display:flex;position:relative;align-items:center;color:var(--text);font-size:14px;white-space:nowrap}
+.pickType .i{position:absolute;pointer-events:none}.pickType .i:first-child{left:10px}.pickType .i:last-child{right:8px;width:15px}
+select{cursor:pointer;border:1px solid var(--line);border-radius:9px;height:37px;appearance:none;-webkit-appearance:none;padding:0 30px 0 35px;background:var(--paper);font-size:14px;line-height:1.2}
+#question{padding:24px 30px 26px;display:flex;flex-direction:column;flex:1;min-width:0}
+.row,.foot,.sideTitle,.reviewHead{justify-content:space-between;gap:12px}
+.qmeta{gap:12px;color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
+.type{background:var(--pale);color:var(--green);font-size:13px;font-weight:650;display:inline-block;line-height:26px;border-radius:7px;padding:0 10px;white-space:nowrap}
+.type.multi{color:#3b60a0;background:#ebf0fc}.type.tf{color:#765395;background:#f4edfb}
+[data-theme=night] .type.multi{background:#233554;color:#bdd5ff}[data-theme=night] .type.tf{background:#42304f;color:#edd3ff}
+.qmeta strong{color:var(--ink);font-weight:650}
+.qmeta .pt{font-size:13px;color:var(--weak);display:inline-flex;align-items:center;gap:12px}
+.pt:before{content:"";width:1px;height:12px;background:var(--line)}
+.save,.quiet{color:var(--soft);font-size:14px;min-height:34px;gap:6px}
+.save.on{color:var(--gold)}.save.on svg{fill:var(--gold)}
+.stem{color:var(--ink);font-size:21px;line-height:1.72;letter-spacing:.15px;font-weight:650;margin:16px 0 21px;overflow-wrap:anywhere;line-break:strict}
+.stem .num{font-weight:700;font-family:inherit;margin-right:7px}
+.options{display:grid;gap:12px;margin-bottom:26px}
+.opt{justify-content:flex-start;border:1px solid var(--line);border-radius:12px;min-height:60px;text-align:left;white-space:normal;font-size:16px;padding:11px 17px;gap:14px;line-height:1.55;color:var(--text);background:var(--paper)}
+.letter{border:1px solid var(--line);background:var(--fill);color:var(--soft);width:31px;height:31px;display:inline-grid;place-items:center;border-radius:50%;font-size:15px;line-height:1;font-family:"Segoe UI",Arial,sans-serif;font-weight:600;flex:none}
+.multi .letter{border-radius:8px}
+.opt[aria-disabled=true]{cursor:default}
+.opt.picked,.opt.good{background:var(--pale);border-color:var(--ring);color:var(--green)}
+.opt.picked .letter,.opt.good .letter{color:white;background:var(--solid);border-color:transparent}
+.opt.bad{background:var(--rose);border-color:var(--redline);color:var(--wrong)}
+.opt.bad .letter{background:#be5042;color:white;border-color:transparent}
+.opt>.i,.opt>.missing{margin-left:auto}.missing{font-size:13px;white-space:nowrap}
+.feedback{margin:-7px 0 23px;background:var(--fill);border-radius:12px;padding:15px 18px;font-size:14px;line-height:1.7}
+.feedback b{color:var(--green);gap:6px;display:inline-flex;align-items:center}.feedback b.bad{color:var(--wrong)}.feedback .row{align-items:flex-start;flex-wrap:wrap;gap:5px}
+.feedback strong,.answerText{font-weight:650;color:var(--green)}
+.diff{display:flex;align-items:flex-start;gap:7px;color:var(--gold);font-size:13px;margin-top:8px}
+.diff .i{height:17px;width:17px;margin-top:3px}
+.foot{margin-top:auto;padding-top:21px;border-top:1px solid var(--line)}
+.navBtns{gap:12px}
+.btn{height:44px;font-weight:600;font-size:15px;gap:6px;padding:0 21px;border-radius:10px;border:1px solid var(--line);color:var(--text);background:var(--paper)}
+.btn.main{background:var(--solid);border-color:var(--solid);color:white}
+.btn.small{height:36px;font-size:14px;padding:0 14px}
+.btn.flat{border-color:transparent;background:var(--pale);color:var(--green)}
+#sheet,.sheetInside{padding:23px 23px 17px}
+.sideTitle h2,.popupHead h2,.reviewHead h2{display:flex;align-items:center;color:var(--ink);font-size:18px;gap:8px}
+.sideTitle h2 svg{color:var(--green)}
+.tally{color:var(--soft);font-size:13px;white-space:nowrap}.tally b{font-size:16px;color:var(--green);margin-left:3px}
+.track{height:6px;margin:16px 0 15px;overflow:hidden;background:var(--fill);border-radius:50px;display:flex}
+.track i{display:block;height:100%;background:var(--bright);transition:width .18s}.track i+i{background:#d6806f}
+.stats{justify-content:space-between;gap:6px;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+.stats span{display:inline-flex;align-items:center;gap:6px}.stats b{color:var(--ink);font-size:14px;font-weight:600}
+.dot{height:8px;width:8px;background:#cbd6d1;border-radius:50%}.dot.ok{background:#38997a}.dot.no{background:#df816e}
+.numbers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:20px 0}
+.tile{position:relative;border:1px solid transparent;min-height:33px;font:500 14px/1.2 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;border-radius:8px;background:var(--fill);color:var(--soft)}
+.tile.ok{color:var(--green);background:var(--pale)}
+.tile.no{color:var(--wrong);background:var(--rose)}
+.tile.here{background:var(--solid);color:#fff;font-weight:650;box-shadow:0 2px 4px #0d39241f}
+.tile.ok.here,.tile.no.here{box-shadow:inset 0 0 0 2px var(--green);color:var(--green);background:var(--pale)}
+.tile.no.here{color:var(--wrong);background:var(--rose);box-shadow:inset 0 0 0 2px var(--wrong)}
+.tile.star:after{position:absolute;top:0;right:5px;content:"";background:#e7ad46;clip-path:polygon(0 0,100% 0,100% 100%,50% 73%,0 100%);width:6px;height:9px}
+.sheetBottom{border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-evenly;gap:8px}
+#hints{font-size:13px;color:var(--weak);margin:19px 0 30px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.keyhelp,.inline{gap:8px}.keyhelp{gap:18px;flex-wrap:wrap}
+.keyhelp>span{display:flex;gap:5px;align-items:center}
+#hints .i{width:15px;height:15px}
+kbd{display:inline-block;font:12px/19px "Segoe UI",sans-serif;min-width:20px;text-align:center;padding:0 4px;border-radius:5px;border:1px solid var(--line);border-bottom-width:2px;background:var(--paper)}
+.cardButton,.miniTrack{display:none}
+.empty{text-align:center;min-height:310px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:28px}
+.empty>.i{width:50px;height:50px;color:var(--green);padding:12px;background:var(--pale);border-radius:50%}
+.empty h2{color:var(--ink);font-size:20px}.empty p{margin:-4px auto 8px;max-width:380px;color:var(--soft)}
+.workspace.solo{grid-template-columns:1fr}
+dialog{max-width:min(510px,calc(100% - 30px));width:100%;max-height:88dvh;border:none;background:var(--paper);color:var(--text);padding:24px;border-radius:20px;box-shadow:0 25px 90px #071f2640;overscroll-behavior:contain}
+dialog::backdrop{background:#0b241f66;backdrop-filter:blur(3px)}
+body:has(dialog[open]){overflow:hidden}.popupHead{margin-bottom:17px}
+.popupHead .icon{height:32px;width:32px;background:var(--fill)}
+.popupBtns{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:24px}
+.popupBtns .btn{padding:0 16px}.popupHead+p{font-size:15px}
+.sheetInside{padding:0}.sheetInside .numbers{grid-template-columns:repeat(auto-fit,minmax(44px,1fr))}.sheetInside .tile{min-height:38px}
+.result{display:grid;grid-template-columns:repeat(3,1fr);margin:20px 0;gap:10px}
+.result div{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:90px;border-radius:10px;background:var(--fill);font-size:13px;color:var(--soft)}
+.result b{font-size:25px;color:var(--ink)}.result div:first-child b{color:var(--green)}.result div:nth-child(2) b{color:var(--wrong)}
+.searchbox{border:1px solid var(--line);border-radius:11px;background:var(--fill);gap:10px;padding:9px 14px;color:var(--soft)}
+.searchbox:focus-within{border-color:var(--bright)}input[type=search]{border:none;outline:none;width:100%;min-width:0;background:none;color:var(--ink);font-size:16px}
+#matches{max-height:min(50dvh,450px);overflow-y:auto;overscroll-behavior:contain;margin-top:12px}
+#matches button{display:flex;justify-content:flex-start;white-space:normal;width:100%;text-align:left;align-items:baseline;gap:12px;border-radius:9px;padding:10px 8px;font-size:14px;line-height:1.7}
+#matches b{color:var(--green);min-width:21px}#matches p{padding:20px;color:var(--soft);text-align:center}
+#toast{position:fixed;max-width:90%;width:max-content;bottom:45px;left:50%;transform:translate(-50%,6px);padding:10px 18px;border-radius:12px;color:white;background:#163e36;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;font-size:14px;z-index:100}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.reviewTools,.reviewHead{justify-content:space-between;gap:16px;flex-wrap:wrap}
+.reviewTools{margin:0 0 17px}
+.reviewHead h2{font-size:16px}.reviewHead{padding:4px 2px 15px}
+.reviewTools .searchbox{width:min(315px,100%);background:var(--paper);height:43px}
+.reviewFilters{display:flex;align-items:center;gap:4px}
+.reviewFilters button{padding:0 13px;min-height:39px}
+.reviewFilters .on{background:var(--solid);color:#fff}
+.reviewBtn{display:flex;align-items:center;gap:19px}
+.reviewItem{padding:19px 25px;margin-bottom:13px}
+.reviewItem h3{color:var(--ink);font-size:17px;font-weight:600;line-height:1.8;margin:8px 0 12px}
+.reviewItem .qmeta{font-size:13px;gap:10px}
+.reviewItem .quiet{font-size:13px}
+.reviewItem .answerText{margin-top:8px}
+.reviewItem .diff{margin-top:6px}
+.reviewItem .row{flex-wrap:wrap;gap:5px}
+.answerLine{border-top:1px solid var(--line);margin-top:14px;padding-top:5px;font-size:14px}
+.reveal{color:var(--green);font-weight:600}
+.noteTag{color:var(--gold);font-weight:500;background:var(--warm);padding:2px 8px;border-radius:6px}
+.miniOptions{display:grid;gap:6px;font-size:15px;line-height:1.6}
+.miniOptions div{display:flex;align-items:baseline;gap:9px;color:var(--soft)}
+.miniOptions b{min-width:15px}.miniOptions .chosen{color:var(--green);font-weight:600}
+#review .empty{min-height:225px}
+@media(hover:hover){
+  .icon:hover,.tile:not(.here):hover,#matches button:hover{background:var(--pale);color:var(--green)}
+  .tile:not(.here):hover{border-color:var(--bright)}
+  nav button:hover,.mode button:hover,.quiet:hover,.save:not(.on):hover,.reviewFilters button:not(.on):hover{color:var(--green)}
+  .opt:not([aria-disabled=true]):hover{border-color:var(--bright);background:var(--pale)}
+  .btn:not(:disabled):hover,select:hover{border-color:var(--bright);color:var(--green)}
+  .btn.main:not(:disabled):hover{background:var(--press);color:#fff}
+}
+@media(min-width:961px) and (max-height:850px){
+  .top{height:62px}.hero{min-height:115px;margin:17px 0;padding:20px 32px}
+  .hero p{margin-top:8px}h1{font-size:29px}
+  #toolbar{padding:12px 25px}#question{padding:19px 26px 21px}
+  .opt{min-height:53px;padding:9px 15px}.options{gap:10px;margin-bottom:20px}
+  .stem{margin:12px 0 17px;font-size:20px}.foot{padding-top:17px}
+  #sheet{padding:18px 21px 11px}.numbers{gap:6px 8px;margin:16px 0}.tile{min-height:30px}.track{margin:12px 0}.sheetBottom{padding-top:9px}
+  #hints{margin:13px 0}
+}
+@media(max-width:1060px){
+  .wrap{width:calc(100% - 46px)}.workspace{gap:18px;grid-template-columns:minmax(0,1fr) 288px}
+  nav{margin-right:0;gap:23px}.top{gap:18px}
+  #question{padding:21px 24px}#sheet{padding:20px 18px 13px}.opt{gap:12px}
+  #toolbar{padding:14px 22px}.hero{min-height:130px}
+}
+@media(max-width:960px){
+  .wrap{width:min(780px,calc(100% - 40px))}.top{height:65px}.tools{gap:2px}
+  .brand{font-size:18px;gap:6px}.brand svg{width:31px}
+  nav{gap:20px}nav button{font-size:14px;gap:5px}nav .i{display:none}
+  #sheet,.keyhelp{display:none}.workspace{grid-template-columns:1fr}
+  #hints{justify-content:center}.cardButton{display:inline-flex;align-items:center;font-size:14px;gap:5px;color:var(--green);font-weight:600;min-height:37px}
+  .cardButton small{font-size:12px;font-weight:500;color:var(--soft)}
+  .miniTrack{display:block;background:var(--fill);margin:-1px 0 0;height:3px}.miniTrack .track{height:3px;margin:0}
+  #toolbar{padding:14px 23px;gap:16px;justify-content:flex-start}
+  #toolbar>.cardButton{margin-left:auto}
+  .hero{min-height:119px;padding:20px 26px;margin:19px 0}h1{font-size:27px}
+  #panorama{width:100%;height:100%}.hero p{margin-top:9px}
+  .reviewTools .searchbox{width:100%}.reviewTools{gap:10px}
+}
+@media(max-width:700px){
+  :root{--radius:15px}.wrap{width:calc(100% - 28px)}.top{height:57px;gap:10px}.brand{gap:8px;font-size:18px}.brand svg{width:29px;height:34px}
+  nav{position:fixed;z-index:5;bottom:0;left:0;right:0;display:flex;justify-content:space-around;gap:0;padding:3px 0 max(4px,env(safe-area-inset-bottom));background:var(--paper);box-shadow:0 -2px 15px #16291d08;border-top:1px solid var(--line)}
+  nav button{position:relative;height:54px;width:25%;flex-direction:column;font-size:12px;gap:3px}
+  nav .i{display:block;width:21px;height:21px}nav button.on:after{display:none}.badge{position:absolute;top:2px;left:calc(50% + 7px);color:var(--green);background:var(--pale);font-size:10px;line-height:15px;min-width:15px;padding:0 4px}
+  .tools .i{width:20px;height:20px}.icon{width:36px;height:36px}
+  main{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+  .hero{min-height:96px;padding:18px 19px;margin:14px 0}
+  .hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#123f39 1%,#14483fe0 26%,transparent 70%),linear-gradient(0deg,#123f3973,transparent 60%)}
+  .hero p{margin-top:9px;font-size:12px;gap:8px;letter-spacing:0}.hero p span{height:11px}
+  h1{font-size:23px;letter-spacing:.8px}
+  #toolbar{padding:11px 15px;gap:8px;justify-content:space-between}
+  .mode button{font-size:13px;min-height:32px;padding:0 9px}.mode{gap:1px;padding:3px}
+  .mode .i{display:none}.pickType select{font-size:13px;border:0;padding:0 19px 0 3px;height:36px;max-width:90px}
+  .pickType .i:first-child{display:none}.pickType .i:last-child{right:1px}
+  #toolbar .cardButton{font-size:13px;margin:0;gap:4px}.cardButton .i{width:16px;height:16px}.cardButton small{font-size:11px}
+  #question{padding:15px 17px 18px}.stem{font-size:18px;line-height:1.65;margin:12px 0 17px}.type{font-size:12px;padding:0 9px;line-height:25px}.qmeta{gap:9px;font-size:13px}.qmeta .pt{gap:9px;font-size:12px}
+  .opt{font-size:15px;min-height:53px;gap:12px;padding:11px 12px;border-radius:10px}
+  .options{gap:10px;margin-bottom:20px}.letter{width:28px;height:28px;font-size:14px}
+  .save,.quiet,.feedback{font-size:13px}.feedback{padding:12px;margin:-3px 0 16px}.diff{font-size:12px}
+  .foot{padding-top:16px;gap:4px}.btn{min-height:42px;height:auto;padding:10px 14px;font-size:14px;gap:3px}.navBtns{gap:9px}.quiet{gap:4px}
+  #hints{font-size:12px;margin:15px 0 8px}
+  #toast{bottom:94px}.reviewHead,.reviewTools{gap:11px}.reviewFilters{gap:1px;justify-content:space-between;width:100%}.reviewFilters button{font-size:13px;padding:0 8px;min-height:34px}.reviewHead h2{font-size:14px}
+  .reviewBtn{gap:12px}.print{display:none}
+  .reviewItem{padding:13px 17px}.reviewItem h3{font-size:16px;line-height:1.65;margin:9px 0 13px}
+  .reviewItem .qmeta{font-size:12px;gap:7px}.reviewItem .save span,.reviewItem .goTo span{display:none}.reviewItem .save,.reviewItem .goTo{min-width:31px}
+  .miniOptions div,.answerLine{font-size:14px}
+  dialog{padding:20px}.popupBtns{gap:8px}.popupBtns .btn{padding:8px 12px}
+  .sheetInside .numbers{grid-template-columns:repeat(6,1fr)}.sheetInside .tile{min-height:34px}
+}
+@media(max-width:480px){
+  .wrap{width:calc(100% - 24px)}.hero{min-height:88px;padding:15px 17px}
+  .hero:after{background:linear-gradient(90deg,#123f39,#124940df 34%,transparent 70%),linear-gradient(0deg,#123f3994,transparent 60%)}
+  .mode button{padding:0 10px}.mode button .short{display:none}
+  .mode .i{display:block;width:15px;height:15px}.mode button{gap:4px}
+  .btn{padding:10px 12px}.foot .navBtns{gap:7px}
+}
+@media(max-width:390px){
+  #toolbar{padding:10px 12px;gap:4px}.mode button{padding:0 8px}
+  .cardButton .i{display:none}#question{padding:13px 14px 16px}
+  .foot .navBtns .btn{padding:9px 10px}.foot .btn .i{display:none}
+}
+@media(max-width:355px){
+  .mode .i,.cardButton small,.foot>.quiet>.i{display:none}.reviewFilters button{font-size:12px;padding:0 6px}.hero p{gap:6px}.sheetInside .numbers{gap:6px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media print{
+  @page{margin:15mm 14mm}
+  :root{color-scheme:light!important;--green:#164637!important;--ink:#111!important;--text:#222!important;--soft:#333!important;--gold:#634517!important;--paper:#fff!important;--canvas:#fff!important}
+  header,.reviewTools,.reviewBtn,.reviewItem button,.hero #panorama,.hero:after,#hints,#toast,dialog{display:none!important}
+  .wrap{width:100%;max-width:none}.hero{min-height:0;background:none;color:#111;margin:0 0 10px;padding:0}.hero p{display:none}
+  .panel{box-shadow:none;border:0;border-bottom:1px solid #ccc;border-radius:0}.reviewItem{padding:8px 0;break-inside:avoid;margin:0}
+  .reviewItem h3{font-size:11pt;line-height:1.5;margin:4px 0}.miniOptions{gap:1px;font-size:10pt}.reviewItem .answerLine{font-size:10pt;border:none;padding:0;margin-top:4px}
+  .reviewItem .type{padding:0;background:none;font-size:10pt}.reviewItem .diff{margin-top:2px}
+}</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#practice" data-go="practice" aria-label="军理自习室，回到练习">
+      <svg viewBox="0 0 42 46" width="37" height="40" aria-hidden="true">
+        <path fill="#156051" d="M21 1 40 7v14q0 13-19 24Q2 34 2 21V7Z"/>
+        <path fill="#0c453e" d="M21 1v44q19-11 19-24V7Z"/>
+        <path fill="#ffda85" d="m21 7 2.86 6.6 7.14.7-5.44 4.8L27 26l-6-3.7-6 3.7 1.44-6.9L11 14.3l7.14-.7Z"/>
+        <path d="m8 23 13 7 13-7v3.6L21 34 8 26.6ZM12 30.8l9 5.3 9-5.3v2.9L21 40l-9-6.3Z" fill="#e2f1dc"/>
+      </svg>
+      军理自习室
+    </a>
+    <nav id="nav" aria-label="复习方式"></nav>
+    <div class="tools">
+      <button id="openSearch" class="icon" title="搜索题目（/）" aria-label="搜索题目" data-action="search"></button>
+      <button id="theme" class="icon" data-action="theme"></button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <svg id="panorama" viewBox="0 0 1120 150" fill="none" preserveAspectRatio="xMaxYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="sky" x2="1" y2=".25"><stop stop-color="#16473e"/><stop offset=".44" stop-color="#266055"/><stop offset=".8" stop-color="#669387"/><stop offset="1" stop-color="#b6bf98"/></linearGradient>
+        <linearGradient id="veil"><stop stop-color="#113f38"/><stop offset=".23" stop-color="#14483f" stop-opacity=".94"/><stop offset=".63" stop-color="#174a3c" stop-opacity="0"/></linearGradient>
+        <linearGradient id="sun" x2=".2" y2="1"><stop stop-color="#ffe6a2"/><stop offset="1" stop-color="#efae61"/></linearGradient>
+        <linearGradient id="wing"><stop stop-color="#95b8ae"/><stop offset="1" stop-color="#f5edd1"/></linearGradient>
+        <linearGradient id="trail"><stop stop-color="#fffdda" stop-opacity="0"/><stop offset="1" stop-color="#fffdda" stop-opacity=".92"/></linearGradient>
+        <pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" stroke="#e0f5cf" stroke-opacity=".13" stroke-width=".8"/><path d="M0 3V0H3" stroke="#e0f5cf" stroke-opacity=".32" stroke-width="1.5"/></pattern>
+        <g id="plane">
+          <path d="m-61-2-12-13 7-1 19 10 16-1-24-28 9-1 47 24 24 4 9 4 16 2 15 3-17 3-22 1-55 27-10-1 17-22-23-2-20 9-6-1 13-12Z" fill="#113e39"/>
+          <path d="m-46-36 47 24 23 4-37 3-19-2-21-26Zm-21 20 19 10-10 1-13-10Z" fill="#73978f"/>
+          <path d="m-47-33 42 22-23-3Z" fill="#c6d5b7"/>
+          <path d="M-56-3 25-8l13 5 10 1 16 3H-47Z" fill="url(#wing)"/>
+          <path d="m-48 1 76 1-11 3-60 2Z" fill="#23534a"/>
+          <path d="M-4-1 25 2l-53 28-9 1 18-25Z" fill="#184740"/>
+          <path d="m-24 9 45-6-51 22Z" fill="#2b5b53"/>
+          <path d="M8-7q13-8 24 2Z" fill="#0f3935"/><path d="M12-8q8-5 14-1" stroke="#e7ddb1" stroke-width="1.5"/>
+          <path d="m-47 4-19 10-6-1 14-10Z" fill="#18443c"/>
+          <path d="m-63-2 10 1m-8 4 10 1" stroke="#d8ad61" stroke-width="1.6"/>
+        </g>
+      </defs>
+      <path fill="url(#sky)" d="M0 0h1120v150H0z"/>
+      <path fill="url(#grid)" d="M0 0h1120v150H0z"/>
+      <g stroke="#f6e5af" opacity=".29">
+        <circle cx="944" cy="96" r="90" stroke-dasharray="2 5"/>
+        <circle cx="944" cy="96" r="79" stroke-width=".7"/>
+        <path d="M944 6v14M850 96h14m160 0h14"/>
+      </g>
+      <circle cx="944" cy="97" r="61" fill="url(#sun)"/>
+      <path d="M745 67h159l-71 4h-96l-30-2zm118 22h102l-53 3H776zm117-27 72-6 68 2v4zm-456 24 125-6 95 3-104 4z" fill="#fff3d1" opacity=".36"/>
+      <path d="M392 130 555 93 620 101 671 79 695 86 740 73 795 99 850 83 864 87 898 82 916 91 961 72 985 86 1057 48 1090 63 1120 55V150H392Z" fill="#92ad93"/>
+      <path d="m654 98 86-25-17 12 8 3-19 9 45-19 20 13 19 9 54-17-18 10-28 9zm244 4 63-30-20 16 5 1-10 9zm102-22 57-32 33 15-34-6-15 14 4-9Z" fill="#cdd0a6"/>
+      <path d="m302 134 76-22 57 4 83-18 38 4 51-6 39-16 49 28 64-10 34 5 77-29 9 3 20-7 53 27 32-7 43-26 58-8 35-24v118H302Z" fill="#598579"/>
+      <path d="m788 111 82-37 10 3 19-7 43 23-46-14-31 17 12-13-26 13-5-3zm212-18 27-29 58-8 35-24-29 32-46 4-24 19zM559 121l87-41-19 18-10 2-5 6Z" fill="#81a18a"/>
+      <path d="m224 147 101-38 67 16 110-30 30 4 42-13 15 9 83 13 46 4 48-9 65 19 45-16 48-8 69 9 32-23 60-13 35-13v92H224Z" fill="#34695f"/>
+      <path d="m286 141 67-13 49 8 46-6 36-14 68-3 37-7 25-3 30 11 57 4 90 19 47-10 52-14 26 4 55-6 64-15 31-12 9 2 46-12 49-14v90H286Z" fill="#205249"/>
+      <path d="M550 151 683 130l52 4 59 6 66-9 60-9 72 1 53-18 75-11v57Z" fill="#133f38"/>
+      <path d="M200 40Q362-48 580 95t398 38" stroke="#d5efbf" stroke-dasharray="5 6" opacity=".23"/>
+      <g transform="translate(851 43) rotate(-12) scale(.88)">
+        <path d="M-434 5Q-245-2-58-2L-58 0Q-245-1-434 5M-456 18Q-272 2-58 3v2Q-243 2-456 18" fill="url(#trail)"/>
+        <use href="#plane"/>
+      </g>
+      <g transform="translate(712 63) rotate(-11) scale(.49)">
+        <path d="M-415 16Q-222-3-58-2v3Q-232-1-415 16M-476 31Q-313 5-58 3v2Q-279 4-476 31" fill="url(#trail)"/>
+        <use href="#plane"/>
+      </g>
+      <g transform="translate(771 89) rotate(-12) scale(.37)">
+        <path d="M-402 19Q-271 2-58 0v3Q-277 4-402 19" fill="url(#trail)"/>
+        <use href="#plane"/>
+      </g>
+      <path fill="url(#veil)" d="M0 0h1120v150H0z"/>
+      <g id="contour" fill="none" stroke="#aed0b8" opacity=".12"></g>
+      <path d="M506 31h9m-4.5-4.5v9m42 76h9m-4.5-4.5v9m469-90h9m-4.5-4.5v9" stroke="#fff6ce" stroke-opacity=".58"/>
+    </svg>
+    <div class="heroCopy">
+      <h1 id="title">军事理论题库</h1>
+      <p id="subheading">共 50 题<span></span>单选 20<i></i>多选 10<i></i>判断 20</p>
+    </div>
+  </section>
+  <section id="study" class="workspace">
+    <section class="panel practice">
+      <div id="toolbar"></div>
+      <div id="question"></div>
+    </section>
+    <aside class="panel" id="sheet" aria-label="答题卡"></aside>
+  </section>
+  <section id="review" hidden></section>
+  <div id="hints"></div>
+</main>
+<dialog id="popup" aria-labelledby="popupTitle"></dialog>
+<div role="status" aria-live="polite" id="toast"></div>
+<noscript>请启用 JavaScript 后打开题库。</noscript>
+<script>
+const questions=[
+{"id":1,"text":"在党的“八七会议”上，毛泽东同志提出的著名军事论断是（　）。","options":["农村包围城市","枪杆子里面出政权","兵民是胜利之本","只能由党指挥枪，不能由枪指挥党"],"answer":"B"},
+{"id":2,"text":"中国共产党独立领导武装斗争始于（　）。","options":["1921年7月1日","1927年8月1日","1937年7月7日","1949年10月1日"],"answer":"B","alt":"D"},
+{"id":3,"text":"下列有关毛泽东战争观的说法，不正确的是（　）。","options":["战争是流血的政治","在阶级社会中只能用战争去消灭战争","战争源于人性的邪恶","战争有正义与非正义之分"],"answer":"C"},
+{"id":4,"text":"习近平同志强调，（　）是我军的立军之本、强军之魂。","options":["纪律严明","听党指挥","作风优良","能打胜仗"],"answer":"B"},
+{"id":5,"text":"毛泽东同志曾说：“对于人，伤其十指不如断其一指，对于敌，击溃其十个师不如歼灭其一个师。”这段话主要阐释的军事观点是，我军在人民战争中要（　）","options":["适时进行军事战略转变","实行有利决战，避免不利决战","集中优势兵力，各个歼灭敌人","充分准备，不打无把握之仗"],"answer":"C","alt":"B"},
+{"id":6,"text":"邓小平同志认为，现代战争的主要根源是（　）。","options":["军国主义","帝国主义","霸权主义","单边主义"],"answer":"C"},
+{"id":7,"text":"中国古代军事思想发展中，开启车步合编的军队编制，战车兵成为主要兵种的时期是（　）。","options":["商朝","春秋时期","战国时期","西周"],"answer":"D","alt":"C"},
+{"id":8,"text":"2003年伊拉克战争期间，美军总指挥弗兰克斯曾说：“孙武，这位中国古代军事家的幽灵似乎徘徊在伊拉克沙漠上向前推进的每架战争机器的旁边。”这段话说明优秀的军事思想（　）。","options":["带有明显的阶级烙印","能反映战争共同的普遍的规律","具有创新精神","具备灵活性"],"answer":"B"},
+{"id":9,"text":"下列哪部兵书提出了“致人而不致于人”为核心的作战原则？（　）。","options":["《尉缭子》","《孙子兵法》","《鬼谷子》","以上三个都是"],"answer":"B"},
+{"id":10,"text":"毛泽东同志认为，一切战争行动遵循的基本原则是（　）。","options":["集中优势兵力，各个歼灭敌人","战略上藐视敌人，战术上重视敌人","保存自己，消灭敌人","实行积极防御，反对消极防御"],"answer":"C"},
+{"id":11,"text":"习近平强军思想中明确提出（　）是核心战斗力，必须坚持自主创新战略基点，建设创新型人民军队。","options":["科技","改革","作风优良","依法治军"],"answer":"A","alt":"B"},
+{"id":12,"text":"“一个武士在得到一杆枪之后，如果他仍然把枪当作刀使用，那么他仍然是一个武士。只有当他用枪向目标射击的时候，他才是一个战士。”这段话所表达的主要观点是（　）。","options":["枪比刀威力大，战斗人员必须懂得如何使用枪支","不想当战士的武士不是好武士","军事思维应该与时俱进","决定战争胜负的是人，而不是武器装备"],"answer":"C"},
+{"id":13,"text":"我国古代军事思想产生朴素的军事哲学观念的时期是（　）。","options":["西周时期","春秋时期","宋朝","清朝"],"answer":"B"},
+{"id":14,"text":"毛泽东同志指出，“战争伟力之根源，存在于民众之中。动员了全国的老百姓，就造成了陷敌于灭顶之灾的汪洋大海。”这里所说的“动员”主要是指（　）层面上的动员。","options":["经济","政治","文化","科技"],"answer":"B"},
+{"id":15,"text":"水军作为一个新的兵种形成于（　）末期，标志中国古代海军形成。","options":["春秋","三国","明朝","清朝"],"answer":"A"},
+{"id":16,"text":"我国古代秦汉至隋唐时期的战争形态体现出“南船北马”的特征，反映出（　）对军事的影响。","options":["武器装备","地理环境","政治体制","经济文化"],"answer":"B","alt":"D"},
+{"id":17,"text":"毛泽东同志指出，人民军队的宗旨是（　）。","options":["维护国家稳定","维护国家安全","维护领土完整","全心全意为人民服务"],"answer":"D"},
+{"id":18,"text":"习近平强军思想中明确了党在新时代的强军目标，其中提出（　）年基本实现国防和军队现代化。","options":["2027","2035","2049","本世纪中叶"],"answer":"B","alt":"D"},
+{"id":19,"text":"下列选项，未能正确理解“师夷长技以制夷”这一军事主张的是（　）。","options":["“长技”主要是指军事技术","要以开放的态度吸纳先进的军事技术","“师夷”的主要目的是抵抗侵略","要以平等的心态对待西方列强"],"answer":"D"},
+{"id":20,"text":"井冈山斗争时期，人民军队所采取的主要作战形式是（　）。","options":["阵地战","运动战","游击战","闪击战"],"answer":"C"},
+{"id":21,"text":"人民战争是人民群众为反抗阶级压迫或民族压迫而组织和武装起来进行的战争。下列准确理解这一定义的选项是（　）。","options":["人民战争具有正义性","人民战争是人民群众自发开展的武装斗争","人民战争具有群众性","反抗阶级压迫的人民战争，其矛头通常指向本国的反动势力","反抗民族压迫的人民战争，其任务通常是抵御外敌入侵"],"answer":"ACDE"},
+{"id":22,"text":"邓小平新时期对军队建设提出的“三化”要求特指（　）。","options":["专业化","革命化","现代化","知识化","正规化"],"answer":"BCE"},
+{"id":23,"text":"党在新时代的强军目标是建设一支（　）的人民军队。","options":["听党指挥","纪律严明","能打胜仗","为民服务","作风优良"],"answer":"ACE"},
+{"id":24,"text":"毛泽东同志指出，人民军队既是（　），又是（　），也是（　）。","options":["战斗队","宣传队","工作队","生产队","运输队"],"answer":"ACD"},
+{"id":25,"text":"下列兵书，属于北宋武学教材的是（　）。","options":["《纪效新书》","《武备志》","《李卫公问对》","《司马法》","《孙子兵法》"],"answer":"CDE"},
+{"id":26,"text":"军事思想的特点表现在它具有（　）。","options":["鲜明的阶级性","突出的对抗性","明显的继承性","一定的创新性","强烈的时代性"],"answer":"ACDE","alt":"BCDE"},
+{"id":27,"text":"邓小平同志说，如果工作做好了，世界大战是可以避免的。这一论断向我们指明（　）。","options":["避免世界大战不是无条件的","世界大战的根源已经不复存在","当代战争的主要形式是局部战争","既然世界大战可以避免，那么局部战争也是可以避免的","我国新时期的军事斗争准备应立足于打赢局部战争"],"answer":"ACE"},
+{"id":28,"text":"孙子曰：“上兵伐谋，其次伐交，其次伐兵，其下攻城。”这一军事观点反映了（　）。","options":["国防斗争的手段具有多样性","政治动员可以有效地支援军事斗争","不战而屈人之兵是可以实现的","军事手段是解决矛盾冲突的优先手段","战争中应该尽量减少平民伤亡"],"answer":"ABCE"},
+{"id":29,"text":"解放战争时期的“三大战役”是指（　）。","options":["孟良崮战役","平津战役","淮海战役","渡江战役","辽沈战役"],"answer":"BCE"},
+{"id":30,"text":"中国共产党在中国革命中战胜敌人的“三大法宝”是（　）。","options":["国共合作","统一战线","武装斗争","党的建设","扶助农工"],"answer":"BCD"},
+{"id":31,"text":"毛泽东同志亲自参与和领导了南昌起义。","options":["是","否"],"answer":"B"},
+{"id":32,"text":"毛泽东同志指出，政治工作是人民军队的生命线。","options":["是","否"],"answer":"A"},
+{"id":33,"text":"三湾改编确立了我军早期农村包围城市的斗争路线。","options":["是","否"],"answer":"B","alt":"A"},
+{"id":34,"text":"在人民战争中，游击战始终是人民军队的主要作战形式。","options":["是","否"],"answer":"B"},
+{"id":35,"text":"习近平强军思想中的强军路径指的是军民融合发展。","options":["是","否"],"answer":"A"},
+{"id":36,"text":"无产阶级战争观认为，政治斗争应该从属于军事斗争。","options":["是","否"],"answer":"B"},
+{"id":37,"text":"骑兵作为一个兵种出现于战场是在春秋战国之交，然后就成为了战场主要兵种。","options":["是","否"],"answer":"B"},
+{"id":38,"text":"毛泽东同志强调，战争是流血的政治，政治是不流血的战争。","options":["是","否"],"answer":"A"},
+{"id":39,"text":"在改革开放新时期，经济建设应该服从和服务于国防和军队建设。","options":["是","否"],"answer":"B"},
+{"id":40,"text":"古代军事思想中“师出以律，失律凶也”的表述强调了军队政治建设的重要性。","options":["是","否"],"answer":"B"},
+{"id":41,"text":"古田会议时期，毛泽东军事思想的基本内容已经产生，为其科学体系的形成奠定了坚实基础。","options":["是","否"],"answer":"B"},
+{"id":42,"text":"“知己知彼，百战不殆”这一军事观点表明情报保障是战争胜负的决定性因素。","options":["是","否"],"answer":"A","alt":"B"},
+{"id":43,"text":"中国古代兵家所说的“庙算”，主要是指战争之前要在宗教场所举行仪式，预测战争凶吉。","options":["是","否"],"answer":"B"},
+{"id":44,"text":"我党在新时代提出，力争到2035年全面实现国防和军队现代化，到本世纪中叶把人民军队基本建成世界一流军队。","options":["是","否"],"answer":"B"},
+{"id":45,"text":"习近平强军思想中，强军之基在于军队作风优良。","options":["是","否"],"answer":"A"},
+{"id":46,"text":"我国人民军队的现代化、正规化建设是在邓小平时期开始的。","options":["是","否"],"answer":"B","alt":"A"},
+{"id":47,"text":"毛泽东军事思想在井冈山斗争时期形成了科学体系。","options":["是","否"],"answer":"B"},
+{"id":48,"text":"邓小平新时期人民军队建设思想的重要内容之一，就是理顺经济建设与军队建设的关系。","options":["是","否"],"answer":"B","alt":"A"},
+{"id":49,"text":"毛泽东军事思想的核心部分是他的人民战争思想。","options":["是","否"],"answer":"A","alt":"B"},
+{"id":50,"text":"巩固国防和强大人民军队是新时代坚持和发展中国特色社会主义、实现中华民族伟大复兴的战略支撑。","options":["是","否"],"answer":"A"}
+];
+'use strict';
+const $=id=>document.getElementById(id);
+const icons={
+  pen:'<path d="m15 5 4 4M4 20l4-1L21 6a2 2 0 0 0-3-3L5 16z"/><path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6"/>',
+  book:'<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>',
+  error:'<rect x="5" y="3" width="15" height="18" rx="2"/><path d="M3 7h4m-4 5h4m-4 5h4m4-8 5 6m0-6-5 6"/>',
+  star:'<path d="M6 21V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v17l-6-4z"/>',
+  search:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',
+  moon:'<path d="M20.7 13.2A9 9 0 0 1 10.8 3 9.2 9.2 0 1 0 20.7 13.2Z"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+  list:'<path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/>',
+  shuffle:'<path d="M3 6h2c6 0 8 12 14 12h2M3 18h2c3 0 4-2 5-3.2M14 9c1.5-2.2 3-3 5-3h2m-3 3 3-3-3-3m0 12 3 3-3 3"/>',
+  filter:'<path d="M3 6h18M6 12h12M9 18h6"/>',
+  grid:'<rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/>',
+  down:'<path d="m6 9 6 6 6-6"/>',prev:'<path d="m15 6-6 6 6 6"/>',next:'<path d="m9 6 6 6-6 6"/>',
+  ok:'<path d="m4 12 5 5L20 6"/>',no:'<path d="M6 6l12 12M6 18 18 6"/>',
+  retry:'<path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/>',
+  eye:'<path d="M2 12q10-16 20 0-10 16-20 0Z"/><circle cx="12" cy="12" r="3"/>',
+  hide:'<path d="M3 3l18 18M9 5q7-2 13 7l-3 4M5 7l-3 5q7 10 15 6M10 10a3 3 0 0 0 4 4"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.2"/>',
+  saved:'<path d="m9 13 2 2 4-5"/><path d="M12 2q-4 3-9 3v6q0 7 9 11 9-4 9-11V5q-5 0-9-3Z"/>',
+  print:'<path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/>'
+};
+const icon=k=>`<svg viewBox="0 0 24 24" class="i" aria-hidden="true">${icons[k]}</svg>`;
+const labels={all:'全部题型',one:'单选题',multi:'多选题',tf:'判断题',alt:'答案存疑'};
+const pages={practice:['pen','刷题练习'],review:['book','背题速览'],wrong:['error','错题本'],stars:['star','收藏夹']};
+const byId=id=>questions[id-1], ids=questions.map(q=>q.id);
+const type=q=>q.id<=20?'one':q.id<=30?'multi':'tf';
+const points=q=>({one:2,multi:3,tf:1.5})[type(q)];
+const letter=i=>'ABCDE'[i];
+const formatDiff=q=>q.alt?`<div class="diff">${icon('info')}<span>原卷按 ${q.answer} 计分，“答案解释”标为 ${q.alt}。两处不一致，建议对照教材核实。</span></div>`:'';
+const key='junli.study.v1';
+let canSave=true;
+const newRun=(pool)=>({pool:[...pool],order:[...pool],at:pool[0],filter:'all',random:false,answers:{},drafts:{}});
+let state={stars:[],wrong:[],main:newRun(ids)};
+try{
+  const stored=JSON.parse(localStorage.getItem(key));
+  if(stored&&stored.main?.order?.length===ids.length&&new Set(stored.main.order).size===ids.length&&ids.every(id=>stored.main.order.includes(id))&&Array.isArray(stored.stars)&&Array.isArray(stored.wrong)){
+    state=stored;
+    state.main.pool=[...ids];
+    state.stars=ids.filter(id=>state.stars.includes(id));
+    state.wrong=ids.filter(id=>state.wrong.includes(id));
+  }
+}catch(e){canSave=false}
+function persist(){
+  try{localStorage.setItem(key,JSON.stringify(state));canSave=true}catch(e){canSave=false}
+}
+let page='practice',run=state.main,peek=false,redo=false,timer;
+let reviewType='all',reviewQuery='',showAll=true,revealed=new Set();
+const popup=$('popup');
+const list=()=>run.order.filter(id=>run.filter==='all'||type(byId(id))===run.filter);
+function setMember(a,n,on){
+  if(on&&!a.includes(n))a.push(n);
+  if(!on&&a.includes(n))a.splice(a.indexOf(n),1);
+}
+function shuffle(a){
+  const result=[...a];
+  for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]]}
+  return result;
+}
+function notify(message){
+  clearTimeout(timer);$('toast').textContent=message;$('toast').classList.add('show');
+  timer=setTimeout(()=>$('toast').classList.remove('show'),2100);
+}
+function nav(){
+  const focused=document.activeElement?.dataset.go;
+  $('nav').innerHTML=Object.entries(pages).map(([k,[svg,label]])=>{
+    const n=k==='wrong'||k==='stars'?state[k].length:0;
+    return `<button data-go="${k}" class="${k===page?'on':''}" ${k===page?'aria-current="page"':''}>${icon(svg)}${label}${n?`<span class="badge">${n}</span>`:''}</button>`
+  }).join('');
+  if(focused)$('nav').querySelector(`[data-go="${focused}"]`)?.focus({preventScroll:true});
+  const dark=document.documentElement.dataset.theme==='night';
+  $('theme').innerHTML=icon(dark?'sun':'moon');
+  $('theme').title=dark?'切换至日间模式':'切换至夜间模式';
+  $('theme').setAttribute('aria-label',$('theme').title);
+  $('openSearch').innerHTML=icon('search');
+}
+function banner(){
+  const main=page==='practice';
+  $('title').textContent=main?'军事理论题库':pages[page][1];
+  const collection=page==='wrong'||page==='stars';
+  const pool=collection?run.pool:ids;
+  const count=t=>pool.filter(id=>type(byId(id))===t).length;
+  $('subheading').innerHTML=`共 ${pool.length} 题<span></span>单选 ${count('one')}<i></i>多选 ${count('multi')}<i></i>判断 ${count('tf')}`;
+}
+function stats(group){
+  let right=0,wrong=0;
+  for(const id of group)if(run.answers[id])run.answers[id]===byId(id).answer?right++:wrong++;
+  return {right,wrong,done:right+wrong,total:group.length,left:group.length-right-wrong};
+}
+function track(s){
+  return `<div class="track" aria-label="已完成 ${s.done} 题，共 ${s.total} 题"><i style="width:${100*s.right/s.total}%"></i><i style="width:${100*s.wrong/s.total}%"></i></div>`;
+}
+function favBtn(id){
+  const on=state.stars.includes(id);
+  return `<button class="save ${on?'on':''}" data-star="${id}" aria-label="${on?'取消收藏':'收藏本题'}" aria-pressed="${on}">${icon('star')}<span>${on?'已收藏':'收藏'}</span></button>`;
+}
+function sheet(group,s,mobile=false){
+  return `<div class="sideTitle">${mobile?'<b>本轮进度</b>':`<h2>${icon('grid')}答题卡</h2>`}<span class="tally">已答 <b>${s.done}</b> / ${s.total}</span></div>
+    ${track(s)}
+    <div class="stats"><span><i class="dot ok"></i>答对 <b>${s.right}</b></span><span><i class="dot no"></i>答错 <b>${s.wrong}</b></span><span><i class="dot"></i>未答 <b>${s.left}</b></span></div>
+    <div class="numbers">${group.map(id=>{
+      const v=run.answers[id],st=!v?'':v===byId(id).answer?'ok':'no',here=id===run.at,star=state.stars.includes(id);
+      const title=`第 ${id} 题，${!v?'未答':st==='ok'?'答对':'答错'}${star?'，已收藏':''}`;
+      return `<button class="tile ${st}${here?' here':''}${star?' star':''}" ${here?'aria-current="step"':''} data-num="${id}" title="${title}" aria-label="${title}">${id}</button>`
+    }).join('')}</div>
+    <div class="sheetBottom"><button class="quiet" data-action="restart">${icon('retry')}重新练习</button>${s.done?`<button class="quiet" data-action="finish">${icon('list')}练习结果</button>`:''}</div>`;
+}
+function toolbar(s){
+  $('toolbar').innerHTML=`<div class="mode" role="group" aria-label="出题顺序">
+    ${['顺序','随机'].map((t,i)=>`<button data-order="${i}" aria-label="${t}练习" aria-pressed="${run.random===!!i}" class="${run.random===!!i?'on':''}">${icon(i?'shuffle':'list')}<span>${t}<span class="short">练习</span></span></button>`).join('')}
+    </div><label class="pickType">${icon('filter')}<select aria-label="筛选题型" id="typeFilter">${['all','one','multi','tf'].filter(t=>t==='all'||run.pool.some(id=>type(byId(id))===t)).map(t=>`<option ${run.filter===t?'selected':''} value="${t}">${labels[t]}</option>`).join('')}</select>${icon('down')}</label>
+    <button class="cardButton" data-action="sheet">${icon('grid')}答题卡 <small>${s.done}/${s.total}</small></button>`;
+}
+function hints(){
+  $('hints').innerHTML=(page==='review'?`<span class="inline">${icon('info')}共 ${questions.filter(q=>q.alt).length} 题的计分答案与原卷解析不一致，已单独标注。</span>`:
+    `<div class="keyhelp"><span><kbd>A</kbd> – <kbd>E</kbd> 选项</span><span><kbd>←</kbd><kbd>→</kbd> 切题</span><span><kbd>/</kbd> 搜题</span></div>`)+
+    `<span class="inline">${icon('saved')}${canSave?'进度仅保存在本机浏览器':'未能保存进度，请检查浏览器设置'}</span>`;
+}
+function render(){
+  $('study').hidden=page==='review';$('review').hidden=page!=='review';
+  nav();banner();hints();
+  if(page==='review'){review();return}
+  const group=list(),empty=group.length===0;
+  $('toolbar').hidden=$('sheet').hidden=empty;
+  $('study').classList.toggle('solo',empty);
+  if(empty){
+    const mistakes=page==='wrong';
+    $('question').innerHTML=`<div class="empty">${icon(mistakes?'error':'star')}<h2>${mistakes?'暂无错题':'还没有收藏题目'}</h2><p>${mistakes?'答错的题会自动加入错题本，重新答对后移出。':'点击题目右上角的收藏图标，就能在这里集中复习。'}</p><button class="btn main" data-go="practice">去练习${icon('next')}</button></div>`;
+    return;
+  }
+  if(!group.includes(run.at))run.at=group[0];
+  const q=byId(run.at),s=stats(group),position=group.indexOf(q.id)+1;
+  const multi=type(q)==='multi',answer=redo?'':run.answers[q.id]||'',locked=!!answer||peek;
+  const choice=answer||(run.drafts[q.id]||''),right=answer===q.answer;
+  toolbar(s);$('sheet').innerHTML=sheet(group,s);
+  const buttons=q.options.map((o,i)=>{
+    const l=letter(i),selected=choice.includes(l),isRight=q.answer.includes(l);
+    const style=locked?isRight?'good':selected&&answer?'bad':'':selected?'picked':'';
+    const sign=locked?isRight?(multi&&!selected&&answer?'<span class="missing">漏选</span>':icon('ok')):selected&&answer?icon('no'):'':selected?icon('ok'):'';
+    return `<button class="opt ${style}" data-option="${l}" aria-pressed="${selected}" aria-disabled="${locked}" aria-label="${l} ${o}${locked&&isRight?'，正确选项':''}${answer&&selected?'，你的选择':''}"><span class="letter">${l}</span><span>${o}</span>${sign}</button>`;
+  }).join('');
+  const original=(run.filter!=='all'||run.random||page!=='practice');
+  const feedback=locked?`<div class="feedback" role="status">
+    <div class="row"><b class="${!answer||right?'':'bad'}">${icon(!answer?'eye':right?'ok':'no')}${!answer?'查看答案 · 不计入作答':right?'回答正确':'回答错误'}</b>
+    <span>${answer?`你的答案 ${answer}　`:''}<strong>正确答案 ${q.answer}${type(q)==='tf'?`（${q.answer==='A'?'是':'否'}）`:''}</strong></span></div>
+    ${formatDiff(q)}${page==='wrong'&&right?'<p>已答对，本题已移出错题本。</p>':''}</div>`:'';
+  const submit=multi&&!locked,last=position===group.length;
+  $('question').innerHTML=`<div class="miniTrack">${track(s)}</div>
+    <div class="row"><div class="qmeta"><span class="type ${type(q)}">${labels[type(q)]}</span><span>第 <strong>${position}</strong> / ${group.length} 题</span><span class="pt">${points(q)} 分</span></div>${favBtn(q.id)}</div>
+    <h2 class="stem" id="currentStem">${original?`<span class="num">${q.id}.</span>`:''}${q.text}</h2>
+    <div class="options ${type(q)}" role="group" aria-labelledby="currentStem">${buttons}</div>
+    ${feedback}
+    <div class="foot">
+      <button class="quiet" data-action="${answer?'redo':'peek'}">${icon(answer?'retry':peek?'hide':'eye')}${answer?'再做一次':peek?'收起答案':'查看答案'}</button>
+      <div class="navBtns">
+        <button class="btn before" data-action="before" ${position===1?'disabled':''}>${icon('prev')}上一题</button>
+        ${submit&&choice?'<button class="btn main" data-action="submit">提交答案</button>':`<button class="btn main" data-action="next">${submit?'跳过':last?'查看结果':'下一题'}${icon('next')}</button>`}
+      </div>
+    </div>`;
+}
+function resetView(){
+  peek=false;redo=false;
+}
+function moveTo(id){
+  if(!id)return;
+  run.at=id;resetView();persist();render();
+  if($('study').getBoundingClientRect().top<0)$('study').scrollIntoView({block:'start'});
+}
+function step(delta){
+  const group=list(),n=group.indexOf(run.at)+delta;
+  if(n===group.length)results();
+  else if(n>=0)moveTo(group[n]);
+}
+function submit(value){
+  if(!value||peek||(!redo&&run.answers[run.at]))return;
+  const id=run.at,correct=value===byId(id).answer;
+  run.answers[id]=value;
+  state.main.answers[id]=value;
+  delete run.drafts[id];delete state.main.drafts[id];
+  setMember(state.wrong,id,!correct);
+  resetView();persist();render();
+  const box=document.querySelector('.feedback');
+  const edge=innerHeight-(matchMedia('(max-width:700px)').matches?77:12);
+  if(box&&box.getBoundingClientRect().bottom>edge){
+    const foot=document.querySelector('.foot');
+    window.scrollBy(0,Math.max(0,foot.getBoundingClientRect().bottom-edge+8));
+  }
+}
+function select(l){
+  const q=byId(run.at);
+  if(!q||peek||(!redo&&run.answers[q.id])||!q.options[l.charCodeAt(0)-65])return;
+  if(type(q)!=='multi')return submit(l);
+  const draft=run.drafts[q.id]||'';
+  run.drafts[q.id]=draft.includes(l)?draft.replace(l,''):[...draft,l].sort().join('');
+  persist();render();
+}
+function go(target,id){
+  if(popup.open)popup.close();
+  page=target;resetView();
+  if(page==='practice'){
+    run=state.main;
+    if(id){
+      if(!list().includes(id))run.filter='all';
+      run.at=id;
+    }
+  }else if(page!=='review')run=newRun([...state[page]].sort((a,b)=>a-b));
+  persist();render();window.scrollTo(0,0);
+}
+function restart(){
+  const group=list();
+  dialog('重新练习',`<p>将清除当前范围内 ${group.length} 题的本轮作答，保留错题本和收藏。${run.random?'题目将重新打乱。':''}</p><div class="popupBtns"><button class="btn" data-action="close">取消</button><button class="btn main" data-action="confirm">重新开始</button></div>`);
+}
+function confirmRestart(){
+  popup.close();
+  if(page!=='practice')return go(page);
+  for(const id of list()){delete run.answers[id];delete run.drafts[id]}
+  if(run.random)run.order=shuffle(run.pool);
+  moveTo(list()[0]);window.scrollTo(0,0);
+}
+function results(){
+  const group=list(),s=stats(group);
+  const earned=group.reduce((p,id)=>p+(run.answers[id]===byId(id).answer?points(byId(id)):0),0);
+  const total=group.reduce((p,id)=>p+points(byId(id)),0);
+  dialog('练习结果',`<p>本组共 ${s.total} 题，已答 ${s.done} 题，得分 <strong>${earned} / ${total}</strong>。</p>
+    <div class="result"><div><b>${s.right}</b>答对</div><div><b>${s.wrong}</b>答错</div><div><b>${s.left}</b>未答</div></div>
+    <p>${s.done?`已答题正确率 ${Math.round(100*s.right/s.done)}%。`:''}${s.left?'还有未作答的题目。':s.wrong?'错题已收录，可集中重练。':'全部答对，练习完成！'}</p>
+    <div class="popupBtns"><button class="btn" data-action="restart">重新练习</button>${state.wrong.length?'<button class="btn flat" data-go="wrong">重练错题</button>':''}${s.left?'<button class="btn main" data-action="remain">继续未答</button>':'<button class="btn main" data-go="review">背题速览</button>'}</div>`);
+}
+function match(q,query){
+  const raw=query.trim();
+  if(!raw)return true;
+  if(/^\d{1,2}$/.test(raw)&&Number(raw)>0&&Number(raw)<=ids.length)return q.id===Number(raw);
+  const haystack=[q.text,...q.options].join('').replace(/\s+/g,'').toLowerCase();
+  return raw.toLowerCase().split(/\s+/).every(part=>haystack.includes(part));
+}
+function review(){
+  $('review').innerHTML=`<div class="reviewTools">
+    <div class="reviewFilters">${Object.entries({...labels,all:'全部',alt:'解析分歧'}).map(([k,label])=>`<button data-filter="${k}" aria-pressed="${reviewType===k}" class="${reviewType===k?'on':''}">${label}</button>`).join('')}</div>
+    <label class="searchbox">${icon('search')}<input type="search" id="reviewQuery" aria-label="筛选题目" placeholder="搜索题号、题干或选项"></label>
+    </div>
+    <div class="reviewHead"><h2 id="reviewCount"></h2><div class="reviewBtn"><button class="quiet print" data-action="print">${icon('print')}打印</button><button class="quiet" data-action="showAll">${icon(showAll?'hide':'eye')}${showAll?'隐藏全部答案':'显示全部答案'}</button></div></div>
+    <section id="reviewList"></section>`;
+  $('reviewQuery').value=reviewQuery;
+  reviewList();
+}
+function card(q){
+  const show=showAll!==revealed.has(q.id);
+  return `<article class="panel reviewItem" id="card-${q.id}">
+    <div class="row"><div class="qmeta"><span class="type ${type(q)}">${labels[type(q)]}</span>第 ${q.id} 题${q.alt?'<span class="noteTag">解析分歧</span>':''}</div>
+    <div class="inline">${favBtn(q.id)}<button class="quiet goTo" data-open="${q.id}" aria-label="练习第 ${q.id} 题"><span>去练习</span>${icon('next')}</button></div></div>
+    <h3>${q.text}</h3>
+    <div class="miniOptions">${q.options.map((o,i)=>`<div class="${show&&q.answer.includes(letter(i))?'chosen':''}"><b>${letter(i)}</b>${o}</div>`).join('')}</div>
+    <div class="answerLine"><div class="row">
+    ${show?`<strong class="answerText">正确答案　${q.answer}${type(q)==='tf'?'（'+q.options[q.answer==='A'?0:1]+'）':''}</strong>`:'<span></span>'}
+    <button class="quiet reveal" data-reveal="${q.id}" aria-expanded="${show}">${icon(show?'hide':'eye')}${show?'隐藏答案':'查看答案'}</button>
+    </div>${show?formatDiff(q):''}</div>
+  </article>`;
+}
+function reviewList(){
+  const pool=questions.filter(q=>(reviewType==='all'||type(q)===reviewType||(reviewType==='alt'&&q.alt))&&match(q,reviewQuery));
+  $('reviewCount').textContent=`共 ${pool.length} 题`;
+  $('reviewList').innerHTML=pool.length?pool.map(card).join(''):`<div class="panel empty">${icon('search')}<h2>未找到匹配的题目</h2><button class="btn" data-action="clear">清除筛选</button></div>`;
+}
+function dialog(title,content){
+  popup.innerHTML=`<div class="row popupHead"><h2 id="popupTitle">${title}</h2><button class="icon" data-action="close" aria-label="关闭">${icon('no')}</button></div>${content}`;
+  if(!popup.open)popup.showModal();
+  popup.scrollTop=0;
+}
+function search(){
+  dialog('搜索题目',`<label class="searchbox">${icon('search')}<input id="query" type="search" placeholder="输入题号、题干或选项" autocomplete="off" aria-label="搜索题号、题干或选项"></label><div id="matches"></div>`);
+  $('query').focus();searchResults('');
+}
+function searchResults(query){
+  const pool=questions.filter(q=>match(q,query));
+  $('matches').innerHTML=pool.length?pool.map(q=>`<button data-open="${q.id}"><b>${q.id}</b><span>${q.text}</span></button>`).join(''):'<p>没有找到题目，换个关键词试试。</p>';
+  $('matches').scrollTop=0;
+}
+function toggleStar(id){
+  const on=!state.stars.includes(id);
+  setMember(state.stars,id,on);
+  persist();
+  if(page==='review'){
+    document.querySelector(`[data-star="${id}"]`).outerHTML=favBtn(id);
+    nav();
+  }else if(page==='stars'&&!on){
+    const group=list(),index=group.indexOf(id);
+    run.pool=run.pool.filter(n=>n!==id);
+    run.order=run.order.filter(n=>n!==id);
+    if(!list().length)run.filter='all';
+    run.at=list()[index]||list().at(-1);resetView();render();
+  }else render();
+  notify(on?'已加入收藏夹':'已取消收藏');
+}
+const actions={
+  search,submit:()=>submit(run.drafts[run.at]),finish:results,restart,confirm:confirmRestart,close:()=>popup.close(),
+  sheet:()=>dialog('答题卡',`<div class="sheetInside">${sheet(list(),stats(list()),true)}</div>`),
+  before:()=>step(-1),next:()=>step(1),
+  peek:()=>{peek=!peek;render();if(peek)document.querySelector('.feedback')?.scrollIntoView({block:'nearest'})},
+  redo:()=>{redo=true;peek=false;delete run.drafts[run.at];render()},
+  remain:()=>{popup.close();moveTo(list().find(id=>!run.answers[id]))},
+  showAll:()=>{showAll=!showAll;revealed.clear();review()},
+  clear:()=>{reviewType='all';reviewQuery='';review()},
+  print:()=>window.print(),
+  theme:()=>{
+    const root=document.documentElement;
+    root.dataset.theme=root.dataset.theme==='night'?'day':'night';
+    try{localStorage.setItem('junli-night',root.dataset.theme==='night'?'1':'0')}catch(e){}
+    nav();
+  }
+};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,[data-go]');
+  if(!b||b.disabled||b.getAttribute('aria-disabled')==='true')return;
+  const d=b.dataset;
+  if(d.go){e.preventDefault();go(d.go)}
+  else if(d.action)actions[d.action]();
+  else if(d.open)go('practice',Number(d.open));
+  else if(d.star)toggleStar(Number(d.star));
+  else if(d.num){if(popup.open)popup.close();moveTo(Number(d.num))}
+  else if(d.reveal){
+    const id=Number(d.reveal);
+    revealed.has(id)?revealed.delete(id):revealed.add(id);
+    $('card-'+id).outerHTML=card(byId(id));
+  }else if(d.filter){reviewType=d.filter;review()}
+  else if(d.option)select(d.option);
+  else if(d.order!==undefined){
+    const random=d.order==='1';
+    if(run.random===random)return;
+    run.random=random;run.order=random?shuffle(run.pool):[...run.pool];
+    const group=list();
+    moveTo(group.find(id=>!run.answers[id])||group[0]);
+    notify(random?'题目顺序已打乱，作答记录已保留':'已按原题号排序');
+  }
+  if(e.detail===0&&!popup.open&&!b.isConnected){
+    const newButton=document.querySelector('[data-'+Object.keys(d)[0]+'="'+Object.values(d)[0]+'"]');
+    if(newButton)newButton.focus({preventScroll:true});
+  }
+});
+document.addEventListener('change',e=>{
+  if(e.target.id!=='typeFilter')return;
+  run.filter=e.target.value;
+  const group=list();
+  moveTo(group.find(id=>!run.answers[id])||group[0]);
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='query')searchResults(e.target.value);
+  if(e.target.id==='reviewQuery'){reviewQuery=e.target.value;reviewList()}
+});
+popup.addEventListener('click',e=>{
+  if(e.target!==popup)return;
+  const r=popup.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)popup.close();
+});
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing||e.repeat)return;
+  if(popup.open){
+    if(e.key==='Enter'&&e.target.id==='query')$('matches').querySelector('button')?.click();
+    return;
+  }
+  if(e.target.closest('input,select,textarea'))return;
+  if(e.key==='/'){e.preventDefault();search();return}
+  if(page==='review'||!run.at)return;
+  const k=e.key.toUpperCase();
+  if(/^[1-5A-E]$/.test(k)){e.preventDefault();select(Number(k)?letter(Number(k)-1):k)}
+  else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
+  else if(e.key==='Enter'&&!e.target.closest('button,a')){
+    e.preventDefault();
+    if((!redo&&run.answers[run.at])||peek)step(1);
+    else if(run.drafts[run.at])submit(run.drafts[run.at]);
+  }
+});
+$('contour').innerHTML=Array.from({length:16},(_,i)=>`<path d="M ${195+i*11} -30 C${191+i*13} 16 ${490+i*3} 21 ${401+i*10} 102 S${470+i*8} 144 ${478+i*9} 180"/>`).join('');
+persist();render();
+</script>
+</body>
+</html>
