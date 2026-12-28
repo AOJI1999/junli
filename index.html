@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#164d42">
-<meta name="description" content="军事理论复习题库，含 20 道单选题、10 道多选题和 20 道判断题。支持随机练习、背题速览、错题重练和收藏。">
+<meta name="description" content="军事理论复习题库，含中国国防、国家安全、军事思想、现代战争与装备四章共 195 题。支持随机练习、背题速览、错题重练和收藏。">
 <title>军事理论题库 · 军理自习室</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 44'%3E%3Cpath fill='%23145044' d='M20 0 39 7v14q0 13-19 23Q1 34 1 21V7Z'/%3E%3Cpath fill='%23ffe09a' d='m20 6 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z'/%3E%3C/svg%3E">
 <script>try{if(localStorage.getItem('junli-night')==='1')document.documentElement.dataset.theme='night'}catch(e){}</script>
@@ -240,7 +240,62 @@ body:has(dialog[open]){overflow:hidden}.popupHead{margin-bottom:17px}
   .panel{box-shadow:none;border:0;border-bottom:1px solid #ccc;border-radius:0}.reviewItem{padding:8px 0;break-inside:avoid;margin:0}
   .reviewItem h3{font-size:11pt;line-height:1.5;margin:4px 0}.miniOptions{gap:1px;font-size:10pt}.reviewItem .answerLine{font-size:10pt;border:none;padding:0;margin-top:4px}
   .reviewItem .type{padding:0;background:none;font-size:10pt}.reviewItem .diff{margin-top:2px}
-}</style>
+}
+
+.hero{margin-bottom:0}
+#chapters{margin:16px 0}
+.scopeTabs{display:flex;padding:5px;gap:4px;border:1px solid var(--line);border-radius:15px;background:var(--paper);box-shadow:var(--shadow)}
+.scopeTabs button{flex:1 1 auto;border-radius:10px;min-height:42px;padding:0 10px;font-weight:550;color:var(--soft);gap:10px}
+.scopeTabs button:hover{color:var(--green);background:var(--fill)}
+.scopeTabs button[aria-pressed=true]{background:var(--solid);color:#fff}
+.scopeTabs small{font-size:12px;font-weight:500;padding:1px 7px;border-radius:12px;background:var(--fill)}
+.scopeTabs [aria-pressed=true] small{background:#ffffff24}
+.scopePick{display:none}
+.source{color:var(--soft);font-size:13px;font-weight:500;margin-top:10px;line-height:1.6}
+.source+.stem,.reviewItem .source+h3{margin-top:6px}
+.sheetChapter{grid-column:1/-1;font-size:13px;font-weight:650;display:flex;align-items:center;justify-content:space-between;padding:6px 0 3px;background:var(--paper);color:var(--text);position:sticky;top:0;z-index:1}
+.sheetChapter:first-child{padding-top:0}
+.sheetChapter small{color:var(--soft);font-weight:400;font-size:12px}
+.numbers.combined{max-height:412px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding-right:4px;overscroll-behavior:contain}
+.sheetInside .numbers.combined{max-height:min(46dvh,500px)}
+.pendingHint{display:block;margin:9px 0 0;color:var(--gold);font-size:13px}
+.foot .pendingHint{margin:0}
+.tile.pending{color:var(--gold);background:var(--warm);gap:1px}
+.tile.pending.here{box-shadow:inset 0 0 0 2px var(--gold)}
+.tile sup{font-size:10px;margin-top:-7px}
+.uncertain{display:flex;gap:8px;background:var(--warm);color:var(--gold);padding:12px 15px;border-radius:10px;margin:0 0 18px;font-size:14px}
+.uncertain .i{margin-top:3px}
+#matches small{display:block;font-size:12px;color:var(--soft)}
+.reviewFilters{flex-wrap:wrap}
+.qmeta{flex-wrap:wrap}
+@media(min-width:961px) and (max-height:850px){
+ #chapters{margin:12px 0}.scopeTabs button{min-height:37px}
+ .numbers.combined{max-height:clamp(244px,38vh,346px);margin-top:10px}
+ .source{margin-top:6px}
+}
+@media(max-width:960px){
+ .scopeTabs button{font-size:14px;padding:0 6px;gap:6px}
+ .scopeTabs small{font-size:11px;padding:1px 5px}
+}
+@media(max-width:760px){
+ #chapters{margin:11px 0}
+ .scopeTabs{display:none}
+ .scopePick{display:flex;align-items:center;gap:8px;position:relative;color:var(--green);font-size:14px;font-weight:600;min-height:44px}
+ .scopePick select{position:absolute;inset:0;width:100%;height:100%;text-align:right;text-align-last:right;padding:0 32px 0 90px;border-radius:12px;color:var(--ink);font-weight:500}
+ .scopePick span,.scopePick .i{position:relative;z-index:1;pointer-events:none}
+ .scopePick .i:first-child{margin-left:14px}
+ .scopePick .i:last-child{margin-left:auto;margin-right:12px;width:15px}
+ .reviewFilters:has(button:nth-child(6)){display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+ .reviewFilters button{padding:0 6px}
+}
+@media(max-width:380px){
+ .scopePick .i:first-child{display:none}.scopePick span{margin-left:12px}
+ .scopePick select{font-size:13px;padding-left:72px}
+ .qmeta{gap:6px}.qmeta .noteTag{font-size:12px;padding:2px 5px}
+ #toolbar .cardButton .i{display:none}
+}
+@media print{#chapters .scopePick,#chapters button:not([aria-pressed=true]),#chapters small{display:none!important}#chapters .scopeTabs{display:block;padding:0;border:0}#chapters button[aria-pressed=true]{color:#111;background:none;padding:0;min-height:0}}
+</style>
 </head>
 <body>
 <header>
@@ -319,9 +374,10 @@ body:has(dialog[open]){overflow:hidden}.popupHead{margin-bottom:17px}
     </svg>
     <div class="heroCopy">
       <h1 id="title">军事理论题库</h1>
-      <p id="subheading">共 50 题<span></span>单选 20<i></i>多选 10<i></i>判断 20</p>
+      <p id="subheading">共 195 题<span></span>单选 95<i></i>多选 40<i></i>判断 60</p>
     </div>
   </section>
+  <div id="chapters"></div>
   <section id="study" class="workspace">
     <section class="panel practice">
       <div id="toolbar"></div>
@@ -337,56 +393,201 @@ body:has(dialog[open]){overflow:hidden}.popupHead{margin-bottom:17px}
 <noscript>请启用 JavaScript 后打开题库。</noscript>
 <script>
 const questions=[
-{"id":1,"text":"在党的“八七会议”上，毛泽东同志提出的著名军事论断是（　）。","options":["农村包围城市","枪杆子里面出政权","兵民是胜利之本","只能由党指挥枪，不能由枪指挥党"],"answer":"B"},
-{"id":2,"text":"中国共产党独立领导武装斗争始于（　）。","options":["1921年7月1日","1927年8月1日","1937年7月7日","1949年10月1日"],"answer":"B","alt":"D"},
-{"id":3,"text":"下列有关毛泽东战争观的说法，不正确的是（　）。","options":["战争是流血的政治","在阶级社会中只能用战争去消灭战争","战争源于人性的邪恶","战争有正义与非正义之分"],"answer":"C"},
-{"id":4,"text":"习近平同志强调，（　）是我军的立军之本、强军之魂。","options":["纪律严明","听党指挥","作风优良","能打胜仗"],"answer":"B"},
-{"id":5,"text":"毛泽东同志曾说：“对于人，伤其十指不如断其一指，对于敌，击溃其十个师不如歼灭其一个师。”这段话主要阐释的军事观点是，我军在人民战争中要（　）","options":["适时进行军事战略转变","实行有利决战，避免不利决战","集中优势兵力，各个歼灭敌人","充分准备，不打无把握之仗"],"answer":"C","alt":"B"},
-{"id":6,"text":"邓小平同志认为，现代战争的主要根源是（　）。","options":["军国主义","帝国主义","霸权主义","单边主义"],"answer":"C"},
-{"id":7,"text":"中国古代军事思想发展中，开启车步合编的军队编制，战车兵成为主要兵种的时期是（　）。","options":["商朝","春秋时期","战国时期","西周"],"answer":"D","alt":"C"},
-{"id":8,"text":"2003年伊拉克战争期间，美军总指挥弗兰克斯曾说：“孙武，这位中国古代军事家的幽灵似乎徘徊在伊拉克沙漠上向前推进的每架战争机器的旁边。”这段话说明优秀的军事思想（　）。","options":["带有明显的阶级烙印","能反映战争共同的普遍的规律","具有创新精神","具备灵活性"],"answer":"B"},
-{"id":9,"text":"下列哪部兵书提出了“致人而不致于人”为核心的作战原则？（　）。","options":["《尉缭子》","《孙子兵法》","《鬼谷子》","以上三个都是"],"answer":"B"},
-{"id":10,"text":"毛泽东同志认为，一切战争行动遵循的基本原则是（　）。","options":["集中优势兵力，各个歼灭敌人","战略上藐视敌人，战术上重视敌人","保存自己，消灭敌人","实行积极防御，反对消极防御"],"answer":"C"},
-{"id":11,"text":"习近平强军思想中明确提出（　）是核心战斗力，必须坚持自主创新战略基点，建设创新型人民军队。","options":["科技","改革","作风优良","依法治军"],"answer":"A","alt":"B"},
-{"id":12,"text":"“一个武士在得到一杆枪之后，如果他仍然把枪当作刀使用，那么他仍然是一个武士。只有当他用枪向目标射击的时候，他才是一个战士。”这段话所表达的主要观点是（　）。","options":["枪比刀威力大，战斗人员必须懂得如何使用枪支","不想当战士的武士不是好武士","军事思维应该与时俱进","决定战争胜负的是人，而不是武器装备"],"answer":"C"},
-{"id":13,"text":"我国古代军事思想产生朴素的军事哲学观念的时期是（　）。","options":["西周时期","春秋时期","宋朝","清朝"],"answer":"B"},
-{"id":14,"text":"毛泽东同志指出，“战争伟力之根源，存在于民众之中。动员了全国的老百姓，就造成了陷敌于灭顶之灾的汪洋大海。”这里所说的“动员”主要是指（　）层面上的动员。","options":["经济","政治","文化","科技"],"answer":"B"},
-{"id":15,"text":"水军作为一个新的兵种形成于（　）末期，标志中国古代海军形成。","options":["春秋","三国","明朝","清朝"],"answer":"A"},
-{"id":16,"text":"我国古代秦汉至隋唐时期的战争形态体现出“南船北马”的特征，反映出（　）对军事的影响。","options":["武器装备","地理环境","政治体制","经济文化"],"answer":"B","alt":"D"},
-{"id":17,"text":"毛泽东同志指出，人民军队的宗旨是（　）。","options":["维护国家稳定","维护国家安全","维护领土完整","全心全意为人民服务"],"answer":"D"},
-{"id":18,"text":"习近平强军思想中明确了党在新时代的强军目标，其中提出（　）年基本实现国防和军队现代化。","options":["2027","2035","2049","本世纪中叶"],"answer":"B","alt":"D"},
-{"id":19,"text":"下列选项，未能正确理解“师夷长技以制夷”这一军事主张的是（　）。","options":["“长技”主要是指军事技术","要以开放的态度吸纳先进的军事技术","“师夷”的主要目的是抵抗侵略","要以平等的心态对待西方列强"],"answer":"D"},
-{"id":20,"text":"井冈山斗争时期，人民军队所采取的主要作战形式是（　）。","options":["阵地战","运动战","游击战","闪击战"],"answer":"C"},
-{"id":21,"text":"人民战争是人民群众为反抗阶级压迫或民族压迫而组织和武装起来进行的战争。下列准确理解这一定义的选项是（　）。","options":["人民战争具有正义性","人民战争是人民群众自发开展的武装斗争","人民战争具有群众性","反抗阶级压迫的人民战争，其矛头通常指向本国的反动势力","反抗民族压迫的人民战争，其任务通常是抵御外敌入侵"],"answer":"ACDE"},
-{"id":22,"text":"邓小平新时期对军队建设提出的“三化”要求特指（　）。","options":["专业化","革命化","现代化","知识化","正规化"],"answer":"BCE"},
-{"id":23,"text":"党在新时代的强军目标是建设一支（　）的人民军队。","options":["听党指挥","纪律严明","能打胜仗","为民服务","作风优良"],"answer":"ACE"},
-{"id":24,"text":"毛泽东同志指出，人民军队既是（　），又是（　），也是（　）。","options":["战斗队","宣传队","工作队","生产队","运输队"],"answer":"ACD"},
-{"id":25,"text":"下列兵书，属于北宋武学教材的是（　）。","options":["《纪效新书》","《武备志》","《李卫公问对》","《司马法》","《孙子兵法》"],"answer":"CDE"},
-{"id":26,"text":"军事思想的特点表现在它具有（　）。","options":["鲜明的阶级性","突出的对抗性","明显的继承性","一定的创新性","强烈的时代性"],"answer":"ACDE","alt":"BCDE"},
-{"id":27,"text":"邓小平同志说，如果工作做好了，世界大战是可以避免的。这一论断向我们指明（　）。","options":["避免世界大战不是无条件的","世界大战的根源已经不复存在","当代战争的主要形式是局部战争","既然世界大战可以避免，那么局部战争也是可以避免的","我国新时期的军事斗争准备应立足于打赢局部战争"],"answer":"ACE"},
-{"id":28,"text":"孙子曰：“上兵伐谋，其次伐交，其次伐兵，其下攻城。”这一军事观点反映了（　）。","options":["国防斗争的手段具有多样性","政治动员可以有效地支援军事斗争","不战而屈人之兵是可以实现的","军事手段是解决矛盾冲突的优先手段","战争中应该尽量减少平民伤亡"],"answer":"ABCE"},
-{"id":29,"text":"解放战争时期的“三大战役”是指（　）。","options":["孟良崮战役","平津战役","淮海战役","渡江战役","辽沈战役"],"answer":"BCE"},
-{"id":30,"text":"中国共产党在中国革命中战胜敌人的“三大法宝”是（　）。","options":["国共合作","统一战线","武装斗争","党的建设","扶助农工"],"answer":"BCD"},
-{"id":31,"text":"毛泽东同志亲自参与和领导了南昌起义。","options":["是","否"],"answer":"B"},
-{"id":32,"text":"毛泽东同志指出，政治工作是人民军队的生命线。","options":["是","否"],"answer":"A"},
-{"id":33,"text":"三湾改编确立了我军早期农村包围城市的斗争路线。","options":["是","否"],"answer":"B","alt":"A"},
-{"id":34,"text":"在人民战争中，游击战始终是人民军队的主要作战形式。","options":["是","否"],"answer":"B"},
-{"id":35,"text":"习近平强军思想中的强军路径指的是军民融合发展。","options":["是","否"],"answer":"A"},
-{"id":36,"text":"无产阶级战争观认为，政治斗争应该从属于军事斗争。","options":["是","否"],"answer":"B"},
-{"id":37,"text":"骑兵作为一个兵种出现于战场是在春秋战国之交，然后就成为了战场主要兵种。","options":["是","否"],"answer":"B"},
-{"id":38,"text":"毛泽东同志强调，战争是流血的政治，政治是不流血的战争。","options":["是","否"],"answer":"A"},
-{"id":39,"text":"在改革开放新时期，经济建设应该服从和服务于国防和军队建设。","options":["是","否"],"answer":"B"},
-{"id":40,"text":"古代军事思想中“师出以律，失律凶也”的表述强调了军队政治建设的重要性。","options":["是","否"],"answer":"B"},
-{"id":41,"text":"古田会议时期，毛泽东军事思想的基本内容已经产生，为其科学体系的形成奠定了坚实基础。","options":["是","否"],"answer":"B"},
-{"id":42,"text":"“知己知彼，百战不殆”这一军事观点表明情报保障是战争胜负的决定性因素。","options":["是","否"],"answer":"A","alt":"B"},
-{"id":43,"text":"中国古代兵家所说的“庙算”，主要是指战争之前要在宗教场所举行仪式，预测战争凶吉。","options":["是","否"],"answer":"B"},
-{"id":44,"text":"我党在新时代提出，力争到2035年全面实现国防和军队现代化，到本世纪中叶把人民军队基本建成世界一流军队。","options":["是","否"],"answer":"B"},
-{"id":45,"text":"习近平强军思想中，强军之基在于军队作风优良。","options":["是","否"],"answer":"A"},
-{"id":46,"text":"我国人民军队的现代化、正规化建设是在邓小平时期开始的。","options":["是","否"],"answer":"B","alt":"A"},
-{"id":47,"text":"毛泽东军事思想在井冈山斗争时期形成了科学体系。","options":["是","否"],"answer":"B"},
-{"id":48,"text":"邓小平新时期人民军队建设思想的重要内容之一，就是理顺经济建设与军队建设的关系。","options":["是","否"],"answer":"B","alt":"A"},
-{"id":49,"text":"毛泽东军事思想的核心部分是他的人民战争思想。","options":["是","否"],"answer":"A","alt":"B"},
-{"id":50,"text":"巩固国防和强大人民军队是新时代坚持和发展中国特色社会主义、实现中华民族伟大复兴的战略支撑。","options":["是","否"],"answer":"A"}
+{"id":1,"text":"在党的“八七会议”上，毛泽东同志提出的著名军事论断是（　）。","options":["农村包围城市","枪杆子里面出政权","兵民是胜利之本","只能由党指挥枪，不能由枪指挥党"],"answer":"B","chapter":0,"num":1},
+{"id":2,"text":"中国共产党独立领导武装斗争始于（　）。","options":["1921年7月1日","1927年8月1日","1937年7月7日","1949年10月1日"],"answer":"B","alt":"D","chapter":0,"num":2},
+{"id":3,"text":"下列有关毛泽东战争观的说法，不正确的是（　）。","options":["战争是流血的政治","在阶级社会中只能用战争去消灭战争","战争源于人性的邪恶","战争有正义与非正义之分"],"answer":"C","chapter":0,"num":3},
+{"id":4,"text":"习近平同志强调，（　）是我军的立军之本、强军之魂。","options":["纪律严明","听党指挥","作风优良","能打胜仗"],"answer":"B","chapter":0,"num":4},
+{"id":5,"text":"毛泽东同志曾说：“对于人，伤其十指不如断其一指，对于敌，击溃其十个师不如歼灭其一个师。”这段话主要阐释的军事观点是，我军在人民战争中要（　）","options":["适时进行军事战略转变","实行有利决战，避免不利决战","集中优势兵力，各个歼灭敌人","充分准备，不打无把握之仗"],"answer":"C","alt":"B","chapter":0,"num":5},
+{"id":6,"text":"邓小平同志认为，现代战争的主要根源是（　）。","options":["军国主义","帝国主义","霸权主义","单边主义"],"answer":"C","chapter":0,"num":6},
+{"id":7,"text":"中国古代军事思想发展中，开启车步合编的军队编制，战车兵成为主要兵种的时期是（　）。","options":["商朝","春秋时期","战国时期","西周"],"answer":"D","alt":"C","chapter":0,"num":7},
+{"id":8,"text":"2003年伊拉克战争期间，美军总指挥弗兰克斯曾说：“孙武，这位中国古代军事家的幽灵似乎徘徊在伊拉克沙漠上向前推进的每架战争机器的旁边。”这段话说明优秀的军事思想（　）。","options":["带有明显的阶级烙印","能反映战争共同的普遍的规律","具有创新精神","具备灵活性"],"answer":"B","chapter":0,"num":8},
+{"id":9,"text":"下列哪部兵书提出了“致人而不致于人”为核心的作战原则？（　）。","options":["《尉缭子》","《孙子兵法》","《鬼谷子》","以上三个都是"],"answer":"B","chapter":0,"num":9},
+{"id":10,"text":"毛泽东同志认为，一切战争行动遵循的基本原则是（　）。","options":["集中优势兵力，各个歼灭敌人","战略上藐视敌人，战术上重视敌人","保存自己，消灭敌人","实行积极防御，反对消极防御"],"answer":"C","chapter":0,"num":10},
+{"id":11,"text":"习近平强军思想中明确提出（　）是核心战斗力，必须坚持自主创新战略基点，建设创新型人民军队。","options":["科技","改革","作风优良","依法治军"],"answer":"A","alt":"B","chapter":0,"num":11},
+{"id":12,"text":"“一个武士在得到一杆枪之后，如果他仍然把枪当作刀使用，那么他仍然是一个武士。只有当他用枪向目标射击的时候，他才是一个战士。”这段话所表达的主要观点是（　）。","options":["枪比刀威力大，战斗人员必须懂得如何使用枪支","不想当战士的武士不是好武士","军事思维应该与时俱进","决定战争胜负的是人，而不是武器装备"],"answer":"C","chapter":0,"num":12},
+{"id":13,"text":"我国古代军事思想产生朴素的军事哲学观念的时期是（　）。","options":["西周时期","春秋时期","宋朝","清朝"],"answer":"B","chapter":0,"num":13},
+{"id":14,"text":"毛泽东同志指出，“战争伟力之根源，存在于民众之中。动员了全国的老百姓，就造成了陷敌于灭顶之灾的汪洋大海。”这里所说的“动员”主要是指（　）层面上的动员。","options":["经济","政治","文化","科技"],"answer":"B","chapter":0,"num":14},
+{"id":15,"text":"水军作为一个新的兵种形成于（　）末期，标志中国古代海军形成。","options":["春秋","三国","明朝","清朝"],"answer":"A","chapter":0,"num":15},
+{"id":16,"text":"我国古代秦汉至隋唐时期的战争形态体现出“南船北马”的特征，反映出（　）对军事的影响。","options":["武器装备","地理环境","政治体制","经济文化"],"answer":"B","alt":"D","chapter":0,"num":16},
+{"id":17,"text":"毛泽东同志指出，人民军队的宗旨是（　）。","options":["维护国家稳定","维护国家安全","维护领土完整","全心全意为人民服务"],"answer":"D","chapter":0,"num":17},
+{"id":18,"text":"习近平强军思想中明确了党在新时代的强军目标，其中提出（　）年基本实现国防和军队现代化。","options":["2027","2035","2049","本世纪中叶"],"answer":"B","alt":"D","chapter":0,"num":18},
+{"id":19,"text":"下列选项，未能正确理解“师夷长技以制夷”这一军事主张的是（　）。","options":["“长技”主要是指军事技术","要以开放的态度吸纳先进的军事技术","“师夷”的主要目的是抵抗侵略","要以平等的心态对待西方列强"],"answer":"D","chapter":0,"num":19},
+{"id":20,"text":"井冈山斗争时期，人民军队所采取的主要作战形式是（　）。","options":["阵地战","运动战","游击战","闪击战"],"answer":"C","chapter":0,"num":20},
+{"id":21,"text":"人民战争是人民群众为反抗阶级压迫或民族压迫而组织和武装起来进行的战争。下列准确理解这一定义的选项是（　）。","options":["人民战争具有正义性","人民战争是人民群众自发开展的武装斗争","人民战争具有群众性","反抗阶级压迫的人民战争，其矛头通常指向本国的反动势力","反抗民族压迫的人民战争，其任务通常是抵御外敌入侵"],"answer":"ACDE","chapter":0,"num":21},
+{"id":22,"text":"邓小平新时期对军队建设提出的“三化”要求特指（　）。","options":["专业化","革命化","现代化","知识化","正规化"],"answer":"BCE","chapter":0,"num":22},
+{"id":23,"text":"党在新时代的强军目标是建设一支（　）的人民军队。","options":["听党指挥","纪律严明","能打胜仗","为民服务","作风优良"],"answer":"ACE","chapter":0,"num":23},
+{"id":24,"text":"毛泽东同志指出，人民军队既是（　），又是（　），也是（　）。","options":["战斗队","宣传队","工作队","生产队","运输队"],"answer":"ACD","chapter":0,"num":24},
+{"id":25,"text":"下列兵书，属于北宋武学教材的是（　）。","options":["《纪效新书》","《武备志》","《李卫公问对》","《司马法》","《孙子兵法》"],"answer":"CDE","chapter":0,"num":25},
+{"id":26,"text":"军事思想的特点表现在它具有（　）。","options":["鲜明的阶级性","突出的对抗性","明显的继承性","一定的创新性","强烈的时代性"],"answer":"ACDE","alt":"BCDE","chapter":0,"num":26},
+{"id":27,"text":"邓小平同志说，如果工作做好了，世界大战是可以避免的。这一论断向我们指明（　）。","options":["避免世界大战不是无条件的","世界大战的根源已经不复存在","当代战争的主要形式是局部战争","既然世界大战可以避免，那么局部战争也是可以避免的","我国新时期的军事斗争准备应立足于打赢局部战争"],"answer":"ACE","chapter":0,"num":27},
+{"id":28,"text":"孙子曰：“上兵伐谋，其次伐交，其次伐兵，其下攻城。”这一军事观点反映了（　）。","options":["国防斗争的手段具有多样性","政治动员可以有效地支援军事斗争","不战而屈人之兵是可以实现的","军事手段是解决矛盾冲突的优先手段","战争中应该尽量减少平民伤亡"],"answer":"ABCE","chapter":0,"num":28},
+{"id":29,"text":"解放战争时期的“三大战役”是指（　）。","options":["孟良崮战役","平津战役","淮海战役","渡江战役","辽沈战役"],"answer":"BCE","chapter":0,"num":29},
+{"id":30,"text":"中国共产党在中国革命中战胜敌人的“三大法宝”是（　）。","options":["国共合作","统一战线","武装斗争","党的建设","扶助农工"],"answer":"BCD","chapter":0,"num":30},
+{"id":31,"text":"毛泽东同志亲自参与和领导了南昌起义。","options":["是","否"],"answer":"B","chapter":0,"num":31},
+{"id":32,"text":"毛泽东同志指出，政治工作是人民军队的生命线。","options":["是","否"],"answer":"A","chapter":0,"num":32},
+{"id":33,"text":"三湾改编确立了我军早期农村包围城市的斗争路线。","options":["是","否"],"answer":"B","alt":"A","chapter":0,"num":33},
+{"id":34,"text":"在人民战争中，游击战始终是人民军队的主要作战形式。","options":["是","否"],"answer":"B","chapter":0,"num":34},
+{"id":35,"text":"习近平强军思想中的强军路径指的是军民融合发展。","options":["是","否"],"answer":"A","chapter":0,"num":35},
+{"id":36,"text":"无产阶级战争观认为，政治斗争应该从属于军事斗争。","options":["是","否"],"answer":"B","chapter":0,"num":36},
+{"id":37,"text":"骑兵作为一个兵种出现于战场是在春秋战国之交，然后就成为了战场主要兵种。","options":["是","否"],"answer":"B","chapter":0,"num":37},
+{"id":38,"text":"毛泽东同志强调，战争是流血的政治，政治是不流血的战争。","options":["是","否"],"answer":"A","chapter":0,"num":38},
+{"id":39,"text":"在改革开放新时期，经济建设应该服从和服务于国防和军队建设。","options":["是","否"],"answer":"B","chapter":0,"num":39},
+{"id":40,"text":"古代军事思想中“师出以律，失律凶也”的表述强调了军队政治建设的重要性。","options":["是","否"],"answer":"B","chapter":0,"num":40},
+{"id":41,"text":"古田会议时期，毛泽东军事思想的基本内容已经产生，为其科学体系的形成奠定了坚实基础。","options":["是","否"],"answer":"B","chapter":0,"num":41},
+{"id":42,"text":"“知己知彼，百战不殆”这一军事观点表明情报保障是战争胜负的决定性因素。","options":["是","否"],"answer":"A","alt":"B","chapter":0,"num":42},
+{"id":43,"text":"中国古代兵家所说的“庙算”，主要是指战争之前要在宗教场所举行仪式，预测战争凶吉。","options":["是","否"],"answer":"B","chapter":0,"num":43},
+{"id":44,"text":"我党在新时代提出，力争到2035年全面实现国防和军队现代化，到本世纪中叶把人民军队基本建成世界一流军队。","options":["是","否"],"answer":"B","chapter":0,"num":44},
+{"id":45,"text":"习近平强军思想中，强军之基在于军队作风优良。","options":["是","否"],"answer":"A","chapter":0,"num":45},
+{"id":46,"text":"我国人民军队的现代化、正规化建设是在邓小平时期开始的。","options":["是","否"],"answer":"B","alt":"A","chapter":0,"num":46},
+{"id":47,"text":"毛泽东军事思想在井冈山斗争时期形成了科学体系。","options":["是","否"],"answer":"B","chapter":0,"num":47},
+{"id":48,"text":"邓小平新时期人民军队建设思想的重要内容之一，就是理顺经济建设与军队建设的关系。","options":["是","否"],"answer":"B","alt":"A","chapter":0,"num":48},
+{"id":49,"text":"毛泽东军事思想的核心部分是他的人民战争思想。","options":["是","否"],"answer":"A","alt":"B","chapter":0,"num":49},
+{"id":50,"text":"巩固国防和强大人民军队是新时代坚持和发展中国特色社会主义、实现中华民族伟大复兴的战略支撑。","options":["是","否"],"answer":"A","chapter":0,"num":50},
+{"id":51,"chapter":1,"num":1,"text":"现代国防活动的主体是（　）。","options":["军队","国家","社会","人民"],"answer":"B"},
+{"id":52,"chapter":1,"num":2,"text":"现代国防的主要手段是（　）","options":["军事手段","外交手段","经济手段","政治手段"],"answer":"A"},
+{"id":53,"chapter":1,"num":3,"text":"下列国家，国防类型兼顾两类种型的是（　）。","options":["美国","瑞士","日本","中国"],"answer":"A"},
+{"id":54,"chapter":1,"num":4,"text":"我国国防法规在结构上可以划分为（　）个层次。","options":["3","4","5","6"],"answer":"C","alt":"A"},
+{"id":55,"chapter":1,"num":5,"text":"中国共产党领导的抗日战争始于（　）。","options":["1921年","1927年","1931年","1937年"],"answer":"C"},
+{"id":56,"chapter":1,"num":6,"text":"我国国防建设中最重要、最核心的部分是（　）。","options":["武装力量建设","国防体制建设","国防工业建设","国防动员建设"],"answer":"A"},
+{"id":57,"chapter":1,"num":7,"text":"2001年8月，全国人民代表大会常务委员会以立法的形式，确定每年9月的第（　）个星期六为全民国防教育日。","options":["1","2","3","4"],"answer":"C"},
+{"id":58,"chapter":1,"num":8,"text":"当前，中国人民武装警察部队接受党中央和（　）集中统一领导。","options":["国防部","全国人大","国务院","中央军委"],"answer":"D"},
+{"id":59,"chapter":1,"num":9,"text":"“东风快递，使命必达”这八个字所形容的军种（或军种型部队）是（　）。","options":["联勤保障部队","战略支援部队","空军","火箭军"],"answer":"D"},
+{"id":60,"chapter":1,"num":10,"text":"2021年我国兵役法修订后，兵役制度以（　）为主体。","options":["义务兵役","军官现役","志愿兵役","士兵预备役"],"answer":"C"},
+{"id":61,"chapter":1,"num":11,"text":"当前，中国人民解放军由现役部队和（　）组成。","options":["联勤保障部队","武警部队","预备役部队","战略支援部队"],"answer":"C"},
+{"id":62,"chapter":1,"num":12,"text":"目前，我国共设有（　）大战区。","options":["4","5","7","11"],"answer":"B"},
+{"id":63,"chapter":1,"num":13,"text":"下列中国国防史上的重要事件，按时间先后顺序排列正确的是：①成功试爆第一颗氢弹；②成功试爆第一颗原子弹；③东方红卫星发射成功；④第二炮兵正式组建（　）。","options":["②③①④","②④①③","④②①③","④①②③"],"answer":"B"},
+{"id":64,"chapter":1,"num":14,"text":"我党领导的人民军队始创于（　）。","options":["1921年","1927年","1931年","1937年"],"answer":"B"},
+{"id":65,"chapter":1,"num":15,"text":"当前，我国的国防类型属于（　）。","options":["自卫型","扩张型","联盟型","中立型"],"answer":"A"},
+{"id":66,"chapter":1,"num":16,"text":"近十年来，承担长安大学军事技能训练任务的官兵来自于中国人民解放军（　）部队。","options":["火箭军","空军","陆军","海军"],"answer":"B"},
+{"id":67,"chapter":1,"num":17,"text":"中国的海防建设开始于（　）","options":["秦朝","西汉","北宋","明代"],"answer":"D"},
+{"id":68,"chapter":1,"num":18,"text":"中国共产党独立领导武装斗争始于（　）。","options":["秋收起义","广州起义","宜昌起义","南昌起义"],"answer":"D"},
+{"id":69,"chapter":1,"num":19,"text":"下列国家，未与中华人民共和国发生过战争冲突的是（　）。","options":["日本","印度","美国","越南"],"answer":"A"},
+{"id":70,"chapter":1,"num":20,"text":"新时代，习近平同志提出，要把国防和军队现代化建设深深融入到经济社会发展体系之中。这一战略被称为（　）战略。","options":["军民一致","军民融合","军民兼容","平战结合"],"answer":"B"},
+{"id":71,"chapter":1,"num":21,"text":"我国现行《宪法》规定，决定全国总动员或局部动员的权限属于（　）。","options":["国防部","国务院","中央军委","全国人民代表大会常务委员会"],"answer":"D"},
+{"id":72,"chapter":1,"num":22,"text":"国防动员的实质是（　）。","options":["动员军队应对战争","将战争潜力转化为战争实力","动员人民的力量","统一调度人力、物力、财力"],"answer":"B","alt":"A"},
+{"id":73,"chapter":1,"num":23,"text":"下列装备属于陆军航空兵的是（　）。","options":["歼击机","武装直升机","轰炸机","反潜机"],"answer":"B"},
+{"id":74,"chapter":1,"num":24,"text":"中国近代海上作战力量北洋水师在（　）中几乎全军覆没","options":["第一次鸦片战争","第二次鸦片战争","中法战争","中日甲午战争"],"answer":"D"},
+{"id":75,"chapter":1,"num":25,"text":"中国新时代军事战略方针，坚持防御、自卫、后发制人原则，实行（　），坚持“人不犯我、我不犯人，人若犯我、我必犯人”。","options":["军民融合","协调发展","积极防御","统一领导"],"answer":"C"},
+{"id":76,"chapter":1,"num":26,"text":"下列部队中不属于当前中国武装警察部队的是（　）。","options":["内卫部队","边防部队","机动部队","海警部队"],"answer":"B"},
+{"id":77,"chapter":1,"num":27,"text":"人民军队的宗旨是（　）。","options":["能打胜仗","维护国家安全","维护社会稳定","全心全意为人民服务"],"answer":"D"},
+{"id":78,"chapter":1,"num":28,"text":"自2020年起，我国将义务兵征集由一年一次征兵一次退役，调整为一年（　）次征兵（　）次退役。（由于受疫情影响，该规定在2020年暂缓实施）","options":["2；3","2；2","3；3","3；2"],"answer":"B"},
+{"id":79,"chapter":1,"num":29,"text":"2024年4月，中国人民解放军军兵种再次改革，下列哪支队伍不再以军种形式存在（　）。","options":["火箭军","战略导弹部队","战略支援部队","海军陆战队"],"answer":"C"},
+{"id":80,"chapter":1,"num":30,"text":"井冈山斗争时期，中国共产党领导的人民军队通常被称为（　）。","options":["红军","八路军","新四军","解放军"],"answer":"A"},
+{"id":81,"chapter":1,"num":31,"text":"下列有关“武装侵略”和“非武装侵略”的说法正确的是（　）。","options":["日本海上自卫队登上钓鱼岛的行为属于非武装侵略","日本海上自卫队登上钓鱼岛的行为属于武装侵略","对付非武装侵略，必须使用战争手段来应对","对付非武装侵略，国防行为则相应使用非战争手段","对付武装侵略和非武装侵略，都必须使用战争手段来应对"],"answer":"BD"},
+{"id":82,"chapter":1,"num":32,"text":"“两弹一星”中的“两弹”特指（　）。","options":["原子弹","电磁脉冲弹","火箭弹","氢弹","中子弹"],"answer":"AD"},
+{"id":83,"chapter":1,"num":33,"text":"政治动员是国家为进行战争而开展的一系列工作和活动，主要包括（　）。","options":["宣传","教育","组织工作","军工生产","外交活动","劳动力动员"],"answer":"ABCE"},
+{"id":84,"chapter":1,"num":34,"text":"当前，中国人民解放军海军部队下辖三大舰队，分别是（　）。","options":["渤海舰队","北海舰队","东海舰队","黄海舰队","南海舰队"],"answer":"BCE"},
+{"id":85,"chapter":1,"num":35,"text":"中国国防历史带给我们的重要启示是（　）。","options":["经济发展是国防强大的基础","要始终坚持以国防建设为中心，否则就要挨打","政治昌明是国防巩固的根本","国家统一和民族团结是国防强大的关键","保持忧患意识是国防巩固发展的前提"],"answer":"ACD"},
+{"id":86,"chapter":1,"num":36,"text":"2016年初，军委机关调整组建是按照（　）的总原则进行改革的。","options":["军区分管","战区主战","军委管总","中央统筹","军种主建"],"answer":"BCE","alt":"ABCDE"},
+{"id":87,"chapter":1,"num":37,"text":"现代国防与传统国防的主要区别是（　）。","options":["现代国防所强调的国家利益更具有整体性","现代国防手段更具多元性","现代国防力量更具有综合性","现代国防更注重维护领土完整","现代国防与国家经济建设的关系更加密切","现代国防更注重维护国家统一"],"answer":"ABCE"},
+{"id":88,"chapter":1,"num":38,"text":"《中华人民共和国国防法》第22条规定，中国武装力量由三个部分构成，分别是（　）。","options":["中国人民解放军","边防军","野战军","民兵","中国人民武装警察部队"],"answer":"ADE"},
+{"id":89,"chapter":1,"num":39,"text":"国防动员，简称动员。下列有关国防动员的说法，正确的是（　）。","options":["动员是增强国防实力的重要措施","动员可以有效增强国防威慑力","动员时间越早越有利于战局","动员范围越大越有利于战局","动员是夺取战争主动权的重要保障"],"answer":"ABE"},
+{"id":90,"chapter":1,"num":40,"text":"目前，我国公民履行兵役义务的主要途径有（　）。","options":["加入公安队伍","服预备役","参加学生军训","服现役","参加民兵组织"],"answer":"BD"},
+{"id":91,"chapter":1,"num":41,"text":"当下，我国解放军领导机关由总参谋部，总政治部，总后勤部，总装备部这四大部构成。","options":["对","错"],"answer":"B"},
+{"id":92,"chapter":1,"num":42,"text":"2018年1月1日起，内卫部队、公安边防部队、消防部队和警卫部队退出中国人民武装警察部队的现役队伍。","options":["对","错"],"answer":"B"},
+{"id":93,"chapter":1,"num":43,"text":"在我国国防领导体制中，决定国家战争与和平问题的国家机构是中央军事委员会。","options":["对","错"],"answer":"B"},
+{"id":94,"chapter":1,"num":44,"text":"我国现行的兵役法最鲜明的特点是规定中国实行以志愿兵役为主体的志愿兵役与义务兵役相结合的兵役制度。","options":["对","错"],"answer":"A"},
+{"id":95,"chapter":1,"num":45,"text":"我国国防力量制止的颠覆主要是武装颠覆，非武装颠覆由国家安全部门处理。","options":["对","错"],"answer":"A"},
+{"id":96,"chapter":1,"num":46,"text":"万里长城是我国古代边防建设的典型成果，我国古代海防始自明朝。","options":["对","错"],"answer":"A"},
+{"id":97,"chapter":1,"num":47,"text":"中国人民解放军目前有陆军、海军、空军、火箭军和战略支援部队五大军种。","options":["对","错"],"answer":"B"},
+{"id":98,"chapter":1,"num":48,"text":"我国古代兵制指的就是兵役制度，简称兵制。","options":["对","错"],"answer":"B"},
+{"id":99,"chapter":1,"num":49,"text":"我国航天载人飞船系列以“神舟”命名。","options":["对","错"],"answer":"A"},
+{"id":100,"chapter":1,"num":50,"text":"我国在国防全面建设阶段完成了对越自卫反击战。","options":["对","错"],"answer":"B"},
+{"id":101,"chapter":2,"num":1,"text":"成为现代国际关系史开端的国际战略格局/体系是（　）。","options":["维也纳体系","威斯特伐利亚体系","凡尔赛-华盛顿体系","雅尔塔体系"],"answer":"B"},
+{"id":102,"chapter":2,"num":2,"text":"当前，我国的邻国共有（　）个。","options":["20","22","14","8"],"answer":"A"},
+{"id":103,"chapter":2,"num":3,"text":"下列国家，当前最有可能因陆上边界问题与中国发生冲突的是（　）。","options":["俄罗斯","越南","印度","巴基斯坦"],"answer":"C"},
+{"id":104,"chapter":2,"num":4,"text":"下列国家，因南海岛礁争端，与中国发生过战争的是（　）。","options":["美国","印度尼西亚","越南","菲律宾"],"answer":"C"},
+{"id":105,"chapter":2,"num":5,"text":"当前，南海争端的焦点处于（　）群岛及其附近海域。","options":["东沙","中沙","西沙","南沙"],"answer":"D"},
+{"id":106,"chapter":2,"num":6,"text":"我国陆地总面积约960万平方千米，海域总面积约（　）万平方千米。","options":["350","200","473","180"],"answer":"C"},
+{"id":107,"chapter":2,"num":7,"text":"当前中国与俄罗斯建立了新时代（　）伙伴关系，中俄关系处于历史最好水平。","options":["全面战略协作","全面战略合作","战略协作","战略合作"],"answer":"A","alt":"C"},
+{"id":108,"chapter":2,"num":8,"text":"专属经济区是指从领海基线量起（　）海里、在领海之外并邻接（　）的一个区域。","options":["200；毗连区","200；领海","188；领海","188；毗连区"],"answer":"B"},
+{"id":109,"chapter":2,"num":9,"text":"中国目前所主张的南海分界线，通常被称为（　）。","options":["十段线","九段线","八段线","七段线"],"answer":"B"},
+{"id":110,"chapter":2,"num":10,"text":"目前，与巴基斯坦在克什米尔地区处于军事对立状态的国家是（　）。","options":["印度","伊朗","阿富汗","中国"],"answer":"A"},
+{"id":111,"chapter":2,"num":11,"text":"金砖国家中，尚未响应“一带一路”战略的国家是（　）。","options":["印度","俄罗斯","南非","巴西"],"answer":"A"},
+{"id":112,"chapter":2,"num":12,"text":"下列国家，对我国的西沙群岛和南沙群岛均提出主权要求的是（　）。","options":["文莱","菲律宾","越南","印度尼西亚"],"answer":"C"},
+{"id":113,"chapter":2,"num":13,"text":"以下不属于冷战后多极格局趋势中新力量中心的国家是（　）。","options":["俄罗斯","印度","日本","中国"],"answer":"B"},
+{"id":114,"chapter":2,"num":14,"text":"在经济全球化的大趋势背景下，大国较量竞争重点转向了（　）。","options":["非传统军备竞赛","地缘战略竞争","国际金融影响力","综合国力"],"answer":"D"},
+{"id":115,"chapter":2,"num":15,"text":"冷战结束的标志是（　）。","options":["东欧巨变","苏联解体","美国衰落","中国崛起"],"answer":"B"},
+{"id":116,"chapter":2,"num":16,"text":"2001年9·11事件之后，美国发动了阿富汗战争。这场战争的主要目的是打击（　）。","options":["地区分裂势力","恐怖主义势力","军国主义势力","霸权主义势力"],"answer":"B"},
+{"id":117,"chapter":2,"num":17,"text":"当前，中日两国的海上争端主要集中在（　）方向。","options":["南海","东海","黄海","渤海"],"answer":"B"},
+{"id":118,"chapter":2,"num":18,"text":"下列国家，近年来侵犯我国领海、领空次数最多的是（　）。","options":["日本","韩国","俄罗斯","美国"],"answer":"D"},
+{"id":119,"chapter":2,"num":19,"text":"战略的首要特征是（　）。","options":["相对稳定性","对抗性","全局性","发展演变性"],"answer":"C"},
+{"id":120,"chapter":2,"num":20,"text":"我国的四大海域中，属于内海的是（　）","options":["渤海","黄海","东海","南海"],"answer":"A"},
+{"id":121,"chapter":2,"num":21,"text":"一个国家的力量，通常由“硬力量”和“软力量”构成。下列因素，一般来说，属于“软力量”范畴的是（　）。","options":["经济实力","创新能力","国家凝聚力","文化影响力","军事实力"],"answer":"BCD"},
+{"id":122,"chapter":2,"num":22,"text":"单边主义是指国际社会中实力地位较强的某一个国家，为落实外交政策而忽视多数人的意愿，违反国际社会潮流，不顾他国利益，拒绝采取协商途径，凭借自身实力我行我素的行为。下列美国的国家行为（均发生在特朗普当选美国总统后），具有单边主义性质的是（　）。","options":["退出《巴黎气候协定》","不顾全球化趋势，以关税为手段向中国挑起贸易纠纷","不顾欧洲盟友反对，撕毁伊朗核协议","就核问题与朝鲜进行谈判","在美墨边界修建“隔离墙”"],"answer":"ABC"},
+{"id":123,"chapter":2,"num":23,"text":"当前，南海争端的主要内容是（　）。","options":["争渔业资源","争海域归属","争岛礁主权","争能源资源","争旅游资源"],"answer":"BCD"},
+{"id":124,"chapter":2,"num":24,"text":"下列影响我国安全形势的问题，其成因与日本近代以来的军国主义存在直接关系的是（　）。","options":["印巴冲突问题","钓鱼岛问题","阿富汗和平问题","台湾问题","朝鲜核问题"],"answer":"BD"},
+{"id":125,"chapter":2,"num":25,"text":"国际战略格局的“三大构成要素”分别是（　）。","options":["价值观","力量","关系","体制","利益"],"answer":"BCD"},
+{"id":126,"chapter":2,"num":26,"text":"美国意图加强“印太”地区影响力，以遏华为重要目标的“四边机制”包括以下国家（　）。","options":["美国","菲律宾","印度","澳大利亚","日本"],"answer":"ACDE","alt":"CDE"},
+{"id":127,"chapter":2,"num":27,"text":"新时期中国维护海洋安全的基本策略有（　）。","options":["在海洋方向设置军事隔离区","坚决维护领土主权和海洋权益","大力发展海上军事力量","坚持奉行防御战略","坚持维护世界和地区海洋和平稳定"],"answer":"BCDE","alt":"BDE"},
+{"id":128,"chapter":2,"num":28,"text":"中国目前在国际战略格局中的作用越来越突出，其主要表现是（　）。","options":["引领世界经济发展","与美国共同领导世界","反对并制约霸权主义、强权政治","与俄罗斯共同领导世界","维护第三世界国家的权益"],"answer":"ACE"},
+{"id":129,"chapter":2,"num":29,"text":"近年来，日本的防卫政策迎来二战以后的最大转折点，具体表现为（　）。","options":["以军事力量为基础，重走军国主义道路","继续深化美日军事同盟框架下的安全合作","积极发展进攻性军事力量","扩大对外军事行动","大幅增加防卫开支"],"answer":"BCDE","alt":"BD"},
+{"id":130,"chapter":2,"num":30,"text":"国际战略格局，是一定时期内在国际关系中起主导作用的力量之间的相互关系和结构形式。关于这一定义，下列说法正确的是（　）。","options":["国际战略格局具有相对稳定性","在国际关系中起主导作用的力量只能是大国","国际战略格局主要反映了某一时期国际关系中各主导性力量的相对权力","大国对国际战略格局的形成与演变具有更大的影响力","国际战略格局是国际斗争的直接产物"],"answer":"ACDE"},
+{"id":131,"chapter":2,"num":31,"text":"目前，我国与所有海上邻国都划定了海上边界。","options":["是","否"],"answer":"B"},
+{"id":132,"chapter":2,"num":32,"text":"印度已经发展为世界性大国，成为国际政治中重要的一极。","options":["是","否"],"answer":"B"},
+{"id":133,"chapter":2,"num":33,"text":"美国目前拥有世界上最强的“三位一体”核进攻力量。","options":["是","否"],"answer":"A"},
+{"id":134,"chapter":2,"num":34,"text":"《联合国海洋法公约》规定，沿海国在专属经济区内享有充分的、完整的主权。","options":["是","否"],"answer":"B"},
+{"id":135,"chapter":2,"num":35,"text":"目前，中国推行的“一带一路”战略，有利于促进地区经济发展，也有利于地区稳定与和平。","options":["是","否"],"answer":"A"},
+{"id":136,"chapter":2,"num":36,"text":"《联合国海洋法公约》有关领海宽度不超过12海里的规定，已经成为所有国家的共识。","options":["是","否"],"answer":"B"},
+{"id":137,"chapter":2,"num":37,"text":"当前，中国国内安全面临的最大隐患和威胁是“三股势力”的挑战。","options":["是","否"],"answer":"A"},
+{"id":138,"chapter":2,"num":38,"text":"印度与巴基斯坦的冲突，是美国霸权主义导致的地缘政治后果。","options":["是","否"],"answer":"B"},
+{"id":139,"chapter":2,"num":39,"text":"当前我国海洋方向局势最复杂的领域是南沙海域。","options":["是","否"],"answer":"A"},
+{"id":140,"chapter":2,"num":40,"text":"日本积极争取联合国安理会常任理事国席位的主要目的是跻身政治大国行列。","options":["是","否"],"answer":"A"},
+{"id":141,"chapter":2,"num":41,"text":"第一个由中国主导并明确以反对“三股势力”为主要任务的国际合作组织是（　）。","options":["金砖国家","亚太经合组织","上海合作组织","亚洲基础设施投资银行"],"answer":"C"},
+{"id":142,"chapter":2,"num":42,"text":"按照《联合国海洋法公约》规定，主权国家划设领海、大陆架、专属经济区的基准线是（　）。","options":["陆地外沿线","领海基线","海疆线","海岸线"],"answer":"B"},
+{"id":143,"chapter":2,"num":43,"text":"在全球地缘战略竞争的新态势下，地缘竞争的主战场是（　）。","options":["亚太地区","拉美地区","印度洋方向","欧亚大陆"],"answer":"D"},
+{"id":144,"chapter":2,"num":44,"text":"以下哪个国家是上海合作组织后来加入的新成员（　）。","options":["伊朗","朝鲜","土库曼斯坦","越南"],"answer":"A"},
+{"id":145,"chapter":2,"num":45,"text":"在中国四大海域中，完全不存在与别国争端的是（　）。","options":["南海","东海","黄海","渤海"],"answer":"D"},
+{"id":146,"chapter":3,"num":1,"text":"信息化战争的作战体系一体化是通过C4ISR系统实现的。","options":["正确","错误"],"answer":"A"},
+{"id":147,"chapter":3,"num":2,"text":"在现有的精确制导武器中，发展最早、进展最快、装备数量最多的是导弹。","options":["正确","错误"],"answer":"A"},
+{"id":148,"chapter":3,"num":3,"text":"我国的歼-20隐身战机在2017年正式列装部队（　）。","options":["正确","错误"],"answer":"A"},
+{"id":149,"chapter":3,"num":4,"text":"导弹多采用复合制导，目的是提高导弹的打击距离。","options":["正确","错误"],"answer":"B"},
+{"id":150,"chapter":3,"num":5,"text":"第二次世界大战将人类的机械化战争形态推向了巅峰。","options":["正确","错误"],"answer":"A"},
+{"id":151,"chapter":3,"num":6,"text":"群射火箭主要用于摧毁中间段洲际弹道导弹弹头。","options":["正确","错误"],"answer":"B"},
+{"id":152,"chapter":3,"num":7,"text":"下列有关末敏弹药的说法，不正确的是（　）。","options":["通常采用子母弹技术","命中精度通常比较高","通常用于攻击作战人员","通常用于攻击装甲目标"],"answer":"C"},
+{"id":153,"chapter":3,"num":8,"text":"从世界范围来看，新军事变革的核心是打造（　）军队，打赢（　）战争。","options":["机械化；信息化","信息化；机械化","机械化；机械化","信息化；信息化"],"answer":"D"},
+{"id":154,"chapter":3,"num":9,"text":"首次使用了全球信息栅格（GIG）的现代战争是（　）。","options":["1991年海湾战争","2001年阿富汗战争","1986年“黄金峡谷行动”","1999年科索沃战争"],"answer":"B"},
+{"id":155,"chapter":3,"num":10,"text":"下列有关信息化战争现状的说法，正确的是（　）。","options":["战场透明化","作战反应实时化","实施打击精确化","作战体系一体化","作战平台无人化"],"answer":null},
+{"id":156,"chapter":3,"num":11,"text":"下列型号的战机，与其他三款均存在技术代差的是（　）。","options":["F-15","F-22","歼-20","F-35"],"answer":"A"},
+{"id":157,"chapter":3,"num":12,"text":"下列有关1982年马岛战争的说法，正确的是（　）。","options":["使用了比较完整的C4ISR系统进行作战指挥","战争目的有限","大量使用了精确制导弹药，使战争的精确化程度提高","规模不大","电子对抗贯穿战争始终"],"answer":"BCDE"},
+{"id":158,"chapter":3,"num":13,"text":"信息化作战平台是指安装有大量电子信息设备，集成了光电技术、新材料技术、新能源技术等众多高新技术，可以通过（　）系统联结，具有高智能化水平和综合作战能力的武器载体。","options":["制导","C4ISR","导航","导引"],"answer":"B"},
+{"id":159,"chapter":3,"num":14,"text":"下列有关航空母舰的说法，正确的是（　）。","options":["航空母舰的动力有常规动力和核动力","航空母舰的主要作战武器是各种类型的舰载导弹","航空母舰编队通常由一艘航空母舰和若干艘护卫舰、驱逐舰、巡洋舰和潜艇等组成","航空母舰编队主要立足于近海防御","航空母舰自身通常具有较强的防御能力"],"answer":"AC"},
+{"id":160,"chapter":3,"num":15,"text":"坦克作为机械化战争最经典的武器装备，在（　）中首次参与了实战。","options":["第一次马恩河战役","第二次马恩河战役","索姆河战役","德国闪击波兰战役"],"answer":"C"},
+{"id":161,"chapter":3,"num":16,"text":"精确制导武器对现代战争产生了影响，其主要表现是（　）。","options":["扩大了战争规模","缩短了战争进程","减少了战争损失","拓展了战争空间","促进了战争形态的转变"],"answer":"BCE"},
+{"id":162,"chapter":3,"num":17,"text":"近10多年来发生的高技术局部战争表明，（　）的地位和作用在下降，（　）的地位和作用在上升。","options":["空军；海军","海军；陆军","陆军；空军","空军；陆军"],"answer":"C"},
+{"id":163,"chapter":3,"num":18,"text":"新军事变革的主要内容是（　）。","options":["军事技术变革","武器装备革新","军事理论革新","军事组织体制变革","战争结构重塑"],"answer":"ABCD"},
+{"id":164,"chapter":3,"num":19,"text":"信息化战争发端于（　）。","options":["1999年科索沃战争","1991年海湾战争","1982年马岛战争","1982年贝卡谷地之战"],"answer":"D"},
+{"id":165,"chapter":3,"num":20,"text":"激光武器的主要特点是（　）。","options":["速度快，命中精度高","对环境的污染比较小","威力大，不易受电磁干扰","使用成本比较高","可全天候使用"],"answer":"ABC"},
+{"id":166,"chapter":3,"num":21,"text":"执行水面作战任务的舰与艇，通常以排水量（　）吨作为区分标准。","options":["700","600","500","400"],"answer":"C"},
+{"id":167,"chapter":3,"num":22,"text":"下列有关机械化战争特点的说法，不正确的是（　）。","options":["进攻强于防御","主要作战方式是立体作战、纵深作战","由于强调集中兵力，战场范围有所缩小","造成的附带毁伤往往比较小","代表性的武器装备是坦克、军用飞机和军舰。"],"answer":"CD"},
+{"id":168,"chapter":3,"num":23,"text":"恩格斯在1857年发表著名论文《炮兵》，文中写道：“现在几乎所有人都承认，发明火药并用它朝一定方向发射重物的是东方国家。”这个东方国家是指中国，那么中国是在（　）时期将火药应用于战争的。","options":["秦朝","三国","唐末（北）宋初","明朝"],"answer":"C"},
+{"id":169,"chapter":3,"num":24,"text":"一般来说，先进的军事技术和武器装备是军事变革的物质基础。","options":["正确","错误"],"answer":"A"},
+{"id":170,"chapter":3,"num":25,"text":"战争史上第一次使用比较完整的C4ISR系统进行作战指挥的战争是（　）。","options":["1999年科索沃战争","1991年海湾战争","2001年阿富汗战争","2003年伊拉克战争"],"answer":null},
+{"id":171,"chapter":3,"num":26,"text":"信息化战争是以火力平台为中心进行的战争。","options":["正确","错误"],"answer":"B"},
+{"id":172,"chapter":3,"num":27,"text":"“辽宁号”航空母舰搭载的舰载歼击机的型号是（　）。","options":["歼-8","歼-10","歼-11","歼-15"],"answer":"D"},
+{"id":173,"chapter":3,"num":28,"text":"信息化战争形态的出现，要求中国国防必须加强现代化建设，增强打赢信息化战争的能力，同时要求我们树立与信息化战争相适应的国防观念，打赢网络舆论战。","options":["正确","错误"],"answer":"A"},
+{"id":174,"chapter":3,"num":29,"text":"下列四种水面作战平台按照排水量从大到小排列，合理的是（　）。①航空母舰②护卫舰③巡洋舰④驱逐舰","options":["①④③②","①③④②","①②③④","①②④③"],"answer":"B"},
+{"id":175,"chapter":3,"num":30,"text":"激光制导武器是激光武器的类型之一。","options":["正确","错误"],"answer":"B"},
+{"id":176,"chapter":3,"num":31,"text":"下列有关信息化战争作战形式的说法，不正确的是（　）。","options":["网络对抗广泛展开","电子战贯穿战争始终","隐形战越发频繁","火力对抗广泛实施"],"answer":"D"},
+{"id":177,"chapter":3,"num":32,"text":"与常规动力潜艇相比，核动力潜艇具有更好的隐蔽性。","options":["正确","错误"],"answer":"A"},
+{"id":178,"chapter":3,"num":33,"text":"甲、乙两位同学在课上讨论近年来我国空军装备建设成就。甲同学说，歼-20战机按中国和欧美标准属于第四代战机，目前已经装备我国空军。乙同学说，歼-20战机是隐身战机，具备较强的空中格斗能力。由此，我们可以判断（　）。","options":["甲同学的说法不正确","乙同学的说法不正确","甲、乙两位同学的说法都不正确","甲、乙两位同学的说法都正确"],"answer":"D"},
+{"id":179,"chapter":3,"num":34,"text":"战术导弹的射程通常在1000公里以内。","options":["正确","错误"],"answer":"A"},
+{"id":180,"chapter":3,"num":35,"text":"反辐射导弹是一种信息化弹药，其主要针对的战场目标是（　）。","options":["装甲坦克车辆","地面雷达防空系统","军用飞机","航空母舰"],"answer":"B"},
+{"id":181,"chapter":3,"num":36,"text":"二战之后，世界上爆发的所有战争都是有限战争","options":["正确","错误"],"answer":"A"},
+{"id":182,"chapter":3,"num":37,"text":"与传统的战争空间相比，信息化战争的战场空间更加透明，其主要原因是（　）。","options":["信息化战争更强调非线性作战","信息化侦察监视设备更加先进、更加多样化","信息化杀伤武器更加先进、更加多样化","信息化战争更强调非对称性作战"],"answer":"B"},
+{"id":183,"chapter":3,"num":38,"text":"在信息化战争时代，军事力量的强弱主要取决于军队规模、武器数量等。","options":["正确","错误"],"answer":"B"},
+{"id":184,"chapter":3,"num":39,"text":"关于电磁炮的优势，下列说法有误的是（　）。","options":["射击隐蔽性比较好","射程调控方便","射击速度比较快","炮管使用寿命比较长"],"answer":"D"},
+{"id":185,"chapter":3,"num":40,"text":"信息化军队的指挥体制是一种树状结构。","options":["正确","错误"],"answer":"B"},
+{"id":186,"chapter":3,"num":41,"text":"现代火炮是一种以火药为能源发射弹丸的身管射击武器，其口径通常在（　）毫米以上。","options":["20","30","40","50"],"answer":"A"},
+{"id":187,"chapter":3,"num":42,"text":"从理论上讲，精确制导武器打击目标的圆概率误差一定小于该武器的杀伤半径。","options":["正确","错误"],"answer":"A"},
+{"id":188,"chapter":3,"num":43,"text":"随着新军事变革的不断深入，军队指挥体制将朝（　）方向发展。","options":["多元化","扁平网络化","集中式结构","树状结构"],"answer":"B"},
+{"id":189,"chapter":3,"num":44,"text":"现代空军装备中，战斗机主要用于攻击和摧毁敌方地面目标。","options":["正确","错误"],"answer":"B"},
+{"id":190,"chapter":3,"num":45,"text":"激光武器的杀伤破坏效应主要有：（　）。","options":["辐射效应","干扰效应","烧蚀效应","激波效应","摧毁效应"],"answer":null},
+{"id":191,"chapter":3,"num":46,"text":"1991年海湾战争的爆发标志着信息化战争基本成形。","options":["正确","错误"],"answer":"B"},
+{"id":192,"chapter":3,"num":47,"text":"信息化装备对现代产生了重大影响，其主要表现是（　）。","options":["使侦察活动呈现立体化","对目标的打击更加精确","使战场防护趋于综合化","使作战行动更加快速","使作战指挥趋于智能化"],"answer":"ABCDE"},
+{"id":193,"chapter":3,"num":48,"text":"在2003年伊拉克战争中，美军在战争史上第一次使用了“捕食者”无人机对目标进行侦察与攻击。","options":["正确","错误"],"answer":"B"},
+{"id":194,"chapter":3,"num":49,"text":"下列有关现代战略轰炸机特点的说法，正确的是（　）。","options":["具有较强的空中格斗能力","航程远","载弹量大","突击力强","可以作为空中核威慑平台使用"],"answer":"BCDE"},
+{"id":195,"chapter":3,"num":50,"text":"当前，我国的军队已经完成信息化建设，正在向智能化阶段发展。","options":["正确","错误"],"answer":"B"}
 ];
 'use strict';
 const $=id=>document.getElementById(id);
@@ -414,25 +615,55 @@ const icons={
 const icon=k=>`<svg viewBox="0 0 24 24" class="i" aria-hidden="true">${icons[k]}</svg>`;
 const labels={all:'全部题型',one:'单选题',multi:'多选题',tf:'判断题',alt:'答案存疑'};
 const pages={practice:['pen','刷题练习'],review:['book','背题速览'],wrong:['error','错题本'],stars:['star','收藏夹']};
+const chapters=['军事思想','中国国防','国家安全','现代战争与装备'];
+const chapterOrder=[1,2,0,3], scopes=[-1,...chapterOrder];
+const scopeName=i=>i===-1?'全部章节':chapters[i];
 const byId=id=>questions[id-1], ids=questions.map(q=>q.id);
-const type=q=>q.id<=20?'one':q.id<=30?'multi':'tf';
-const points=q=>({one:2,multi:3,tf:1.5})[type(q)];
-const letter=i=>'ABCDE'[i];
+const pools=chapters.map((_,i)=>questions.filter(q=>q.chapter===i).map(q=>q.id));
+pools[-1]=chapterOrder.flatMap(i=>pools[i]);
+const type=q=>q.options.length===2?'tf':q.options.length===4?'one':'multi';
+const points=q=>!q.answer?0:({one:2,multi:3,tf:[1.5,1,2,1.5][q.chapter]})[type(q)];
+const letter=i=>'ABCDEF'[i];
+const answerText=q=>q.answer+(type(q)==='tf'?`（${q.options[q.answer==='A'?0:1]}）`:'');
 const formatDiff=q=>q.alt?`<div class="diff">${icon('info')}<span>原卷按 ${q.answer} 计分，“答案解释”标为 ${q.alt}。两处不一致，建议对照教材核实。</span></div>`:'';
-const key='junli.study.v1';
+const key='junli.study.v2';
 let canSave=true;
-const newRun=(pool)=>({pool:[...pool],order:[...pool],at:pool[0],filter:'all',random:false,answers:{},drafts:{}});
-let state={stars:[],wrong:[],main:newRun(ids)};
+const newRun=pool=>({pool:[...pool],order:[...pool],at:pool[0],filter:'all',random:false,answers:{},drafts:{}});
+const state={scope:-1,views:{},stars:[],wrong:[],main:newRun(pools[-1])};
+const poolIds=()=>pools[state.scope];
+const here=arr=>poolIds().filter(id=>arr.includes(id));
+const saveView=()=>{
+  const {order,at,filter,random}=state.main;
+  state.views[state.scope]={order,at,filter,random};
+};
+function loadView(scope){
+  state.scope=scope;
+  const pool=pools[scope],v=state.views[scope],m=state.main;
+  m.pool=[...pool];
+  const valid=Array.isArray(v?.order)&&v.order.length===pool.length&&pool.every(id=>v.order.includes(id));
+  m.random=valid&&!!v.random;
+  m.order=m.random?[...v.order]:[...pool];
+  m.filter=pool.some(id=>type(byId(id))===v?.filter)?v.filter:'all';
+  m.at=pool.includes(v?.at)?v.at:pool[0];
+}
 try{
-  const stored=JSON.parse(localStorage.getItem(key));
-  if(stored&&stored.main?.order?.length===ids.length&&new Set(stored.main.order).size===ids.length&&ids.every(id=>stored.main.order.includes(id))&&Array.isArray(stored.stars)&&Array.isArray(stored.wrong)){
-    state=stored;
-    state.main.pool=[...ids];
-    state.stars=ids.filter(id=>state.stars.includes(id));
-    state.wrong=ids.filter(id=>state.wrong.includes(id));
+  const current=localStorage.getItem(key);
+  const stored=JSON.parse(current||localStorage.getItem('junli.study.v1')||'null');
+  if(stored?.main){
+    const m=stored.main;
+    state.views=current?stored.views||{}:{0:m};
+    state.stars=ids.filter(id=>stored.stars?.includes(id));
+    state.wrong=ids.filter(id=>byId(id).answer&&stored.wrong?.includes(id));
+    for(const id of ids){
+      const q=byId(id),valid=v=>typeof v==='string'&&v.length&&[...v].every(l=>q.options[l.charCodeAt(0)-65]);
+      if(q.answer&&valid(m.answers?.[id]))state.main.answers[id]=m.answers[id];
+      if(valid(m.drafts?.[id]))state.main.drafts[id]=m.drafts[id];
+    }
+    loadView(scopes.includes(stored.scope)?stored.scope:0);
   }
 }catch(e){canSave=false}
 function persist(){
+  saveView();
   try{localStorage.setItem(key,JSON.stringify(state));canSave=true}catch(e){canSave=false}
 }
 let page='practice',run=state.main,peek=false,redo=false,timer;
@@ -466,35 +697,59 @@ function nav(){
   $('openSearch').innerHTML=icon('search');
 }
 function banner(){
-  const main=page==='practice';
-  $('title').textContent=main?'军事理论题库':pages[page][1];
-  const collection=page==='wrong'||page==='stars';
-  const pool=collection?run.pool:ids;
+  const collection=page==='wrong'||page==='stars',pool=collection?run.pool:poolIds();
+  $('title').textContent=page==='practice'?'军事理论题库':pages[page][1];
   const count=t=>pool.filter(id=>type(byId(id))===t).length;
   $('subheading').innerHTML=`共 ${pool.length} 题<span></span>单选 ${count('one')}<i></i>多选 ${count('multi')}<i></i>判断 ${count('tf')}`;
+  const countIn=i=>collection?pools[i].filter(id=>state[page].includes(id)).length:pools[i].length;
+  $('chapters').innerHTML=`<div class="scopeTabs" role="group" aria-label="选择章节">${scopes.map(i=>`<button data-scope="${i}" aria-pressed="${state.scope===i}">${scopeName(i)}<small>${countIn(i)}</small></button>`).join('')}</div>
+    <label class="scopePick">${icon('book')}<span>切换章节</span><select id="scopeFilter" aria-label="切换章节">${scopes.map(i=>`<option value="${i}" ${state.scope===i?'selected':''}>${scopeName(i)} · ${countIn(i)} 题</option>`).join('')}</select>${icon('down')}</label>`;
+}
+function switchChapter(scope){
+  if(state.scope===scope)return;
+  saveView();loadView(scope);
+  reviewType='all';reviewQuery='';
+  go(page);
 }
 function stats(group){
-  let right=0,wrong=0;
-  for(const id of group)if(run.answers[id])run.answers[id]===byId(id).answer?right++:wrong++;
-  return {right,wrong,done:right+wrong,total:group.length,left:group.length-right-wrong};
+  let right=0,wrong=0,pending=0;
+  for(const id of group){
+    if(!byId(id).answer){pending++;continue}
+    if(run.answers[id])run.answers[id]===byId(id).answer?right++:wrong++;
+  }
+  const total=group.length-pending;
+  return {right,wrong,done:right+wrong,total,pending,left:total-right-wrong};
 }
 function track(s){
-  return `<div class="track" aria-label="已完成 ${s.done} 题，共 ${s.total} 题"><i style="width:${100*s.right/s.total}%"></i><i style="width:${100*s.wrong/s.total}%"></i></div>`;
+  return `<div class="track" aria-label="已完成 ${s.done} 题，共 ${s.total} 题"><i style="width:${100*s.right/(s.total||1)}%"></i><i style="width:${100*s.wrong/(s.total||1)}%"></i></div>`;
 }
 function favBtn(id){
   const on=state.stars.includes(id);
   return `<button class="save ${on?'on':''}" data-star="${id}" aria-label="${on?'取消收藏':'收藏本题'}" aria-pressed="${on}">${icon('star')}<span>${on?'已收藏':'收藏'}</span></button>`;
 }
 function sheet(group,s,mobile=false){
+  const tile=id=>{
+    const q=byId(id),v=run.answers[id],st=!q.answer?'pending':!v?'':v===q.answer?'ok':'no',here=id===run.at,star=state.stars.includes(id);
+    const title=`${chapters[q.chapter]}第 ${q.num} 题，${!q.answer?'待核实，不计分':!v?'未答':st==='ok'?'答对':'答错'}${star?'，已收藏':''}`;
+    return `<button class="tile ${st}${here?' here':''}${star?' star':''}" ${here?'aria-current="step"':''} data-num="${id}" title="${title}" aria-label="${title}">${q.num}${!q.answer?'<sup>?</sup>':''}</button>`
+  };
+  const all=state.scope===-1;
+  const grid=all?chapterOrder.map(i=>{
+    const part=pools[i].filter(id=>group.includes(id));
+    return part.length?`<div class="sheetChapter">${chapters[i]}<small>${part.length} 题</small></div>${part.map(tile).join('')}`:''
+  }).join(''):group.map(tile).join('');
   return `<div class="sideTitle">${mobile?'<b>本轮进度</b>':`<h2>${icon('grid')}答题卡</h2>`}<span class="tally">已答 <b>${s.done}</b> / ${s.total}</span></div>
     ${track(s)}
     <div class="stats"><span><i class="dot ok"></i>答对 <b>${s.right}</b></span><span><i class="dot no"></i>答错 <b>${s.wrong}</b></span><span><i class="dot"></i>未答 <b>${s.left}</b></span></div>
-    <div class="numbers">${group.map(id=>{
-      const v=run.answers[id],st=!v?'':v===byId(id).answer?'ok':'no',here=id===run.at,star=state.stars.includes(id);
-      const title=`第 ${id} 题，${!v?'未答':st==='ok'?'答对':'答错'}${star?'，已收藏':''}`;
-      return `<button class="tile ${st}${here?' here':''}${star?' star':''}" ${here?'aria-current="step"':''} data-num="${id}" title="${title}" aria-label="${title}">${id}</button>`
-    }).join('')}</div>
+    ${s.pending?`<div class="pendingHint">?　${s.pending} 题待核实，不计入进度和得分</div>`:''}
+    <div class="numbers ${all?'combined':''}">${grid}</div>
     <div class="sheetBottom"><button class="quiet" data-action="restart">${icon('retry')}重新练习</button>${s.done?`<button class="quiet" data-action="finish">${icon('list')}练习结果</button>`:''}</div>`;
+}
+function centerSheet(root){
+  const grid=root.querySelector?.('.combined'),current=grid?.querySelector('.here');
+  if(!current)return;
+  const {top,bottom}=grid.getBoundingClientRect(),t=current.getBoundingClientRect();
+  if(t.top<top+32||t.bottom>bottom)grid.scrollTop+=t.top-top-grid.clientHeight/2;
 }
 function toolbar(s){
   $('toolbar').innerHTML=`<div class="mode" role="group" aria-label="出题顺序">
@@ -503,8 +758,8 @@ function toolbar(s){
     <button class="cardButton" data-action="sheet">${icon('grid')}答题卡 <small>${s.done}/${s.total}</small></button>`;
 }
 function hints(){
-  $('hints').innerHTML=(page==='review'?`<span class="inline">${icon('info')}共 ${questions.filter(q=>q.alt).length} 题的计分答案与原卷解析不一致，已单独标注。</span>`:
-    `<div class="keyhelp"><span><kbd>A</kbd> – <kbd>E</kbd> 选项</span><span><kbd>←</kbd><kbd>→</kbd> 切题</span><span><kbd>/</kbd> 搜题</span></div>`)+
+  $('hints').innerHTML=(page==='review'?`<span class="inline">${icon('info')}${poolIds().some(id=>byId(id).alt)?`有 ${poolIds().filter(id=>byId(id).alt).length} 题的计分答案与解析不一致，已单独标注。`:""}${poolIds().some(id=>!byId(id).answer)?"现代战争与装备按录屏满分选项整理，3 题待核实。":""}</span>`:
+    `<div class="keyhelp"><span><kbd>A</kbd> – <kbd>F</kbd> 选项</span><span><kbd>←</kbd><kbd>→</kbd> 切题</span><span><kbd>/</kbd> 搜题</span></div>`)+
     `<span class="inline">${icon('saved')}${canSave?'进度仅保存在本机浏览器':'未能保存进度，请检查浏览器设置'}</span>`;
 }
 function render(){
@@ -516,33 +771,38 @@ function render(){
   $('study').classList.toggle('solo',empty);
   if(empty){
     const mistakes=page==='wrong';
-    $('question').innerHTML=`<div class="empty">${icon(mistakes?'error':'star')}<h2>${mistakes?'暂无错题':'还没有收藏题目'}</h2><p>${mistakes?'答错的题会自动加入错题本，重新答对后移出。':'点击题目右上角的收藏图标，就能在这里集中复习。'}</p><button class="btn main" data-go="practice">去练习${icon('next')}</button></div>`;
+    $('question').innerHTML=`<div class="empty">${icon(mistakes?'error':'star')}<h2>${mistakes?'暂无错题':'还没有收藏题目'}</h2><p>${mistakes?'答错的题会自动加入错题本，重新答对后移出。':'点击题目右上角的收藏图标，就能在这里集中复习。'}</p><button class="btn main" ${state[page]?.length?'data-scope="-1">查看全部章节':'data-go="practice">去练习'}${icon('next')}</button></div>`;
     return;
   }
   if(!group.includes(run.at))run.at=group[0];
   const q=byId(run.at),s=stats(group),position=group.indexOf(q.id)+1;
-  const multi=type(q)==='multi',answer=redo?'':run.answers[q.id]||'',locked=!!answer||peek;
+  const pending=!q.answer,multi=type(q)==='multi',answer=redo?'':run.answers[q.id]||'',locked=!!answer||peek;
   const choice=answer||(run.drafts[q.id]||''),right=answer===q.answer;
-  toolbar(s);$('sheet').innerHTML=sheet(group,s);
+  toolbar(s);
+  const lastScroll=$('sheet').querySelector?.('.combined')?.scrollTop||0;
+  $('sheet').innerHTML=sheet(group,s);
+  const combined=$('sheet').querySelector?.('.combined');
+  if(combined){combined.scrollTop=lastScroll;centerSheet($('sheet'))}
   const buttons=q.options.map((o,i)=>{
-    const l=letter(i),selected=choice.includes(l),isRight=q.answer.includes(l);
+    const l=letter(i),selected=choice.includes(l),isRight=q.answer?.includes(l);
     const style=locked?isRight?'good':selected&&answer?'bad':'':selected?'picked':'';
     const sign=locked?isRight?(multi&&!selected&&answer?'<span class="missing">漏选</span>':icon('ok')):selected&&answer?icon('no'):'':selected?icon('ok'):'';
     return `<button class="opt ${style}" data-option="${l}" aria-pressed="${selected}" aria-disabled="${locked}" aria-label="${l} ${o}${locked&&isRight?'，正确选项':''}${answer&&selected?'，你的选择':''}"><span class="letter">${l}</span><span>${o}</span>${sign}</button>`;
   }).join('');
   const original=(run.filter!=='all'||run.random||page!=='practice');
-  const feedback=locked?`<div class="feedback" role="status">
+  const feedback=pending?`<div class="uncertain">${icon("info")}<span>答案待核实。本题可试选，不计入得分、正确率或错题本。</span></div>`:locked?`<div class="feedback" role="status">
     <div class="row"><b class="${!answer||right?'':'bad'}">${icon(!answer?'eye':right?'ok':'no')}${!answer?'查看答案 · 不计入作答':right?'回答正确':'回答错误'}</b>
-    <span>${answer?`你的答案 ${answer}　`:''}<strong>正确答案 ${q.answer}${type(q)==='tf'?`（${q.answer==='A'?'是':'否'}）`:''}</strong></span></div>
+    <span>${answer?`你的答案 ${answer}　`:''}<strong>正确答案 ${answerText(q)}</strong></span></div>
     ${formatDiff(q)}${page==='wrong'&&right?'<p>已答对，本题已移出错题本。</p>':''}</div>`:'';
-  const submit=multi&&!locked,last=position===group.length;
+  const submit=multi&&!locked&&!pending,last=position===group.length;
   $('question').innerHTML=`<div class="miniTrack">${track(s)}</div>
-    <div class="row"><div class="qmeta"><span class="type ${type(q)}">${labels[type(q)]}</span><span>第 <strong>${position}</strong> / ${group.length} 题</span><span class="pt">${points(q)} 分</span></div>${favBtn(q.id)}</div>
-    <h2 class="stem" id="currentStem">${original?`<span class="num">${q.id}.</span>`:''}${q.text}</h2>
+    <div class="row"><div class="qmeta"><span class="type ${type(q)}">${labels[type(q)]}</span><span>第 <strong>${position}</strong> / ${group.length} 题</span>${pending?'<span class="noteTag">待核实</span>':`<span class="pt">${points(q)} 分</span>`}</div>${favBtn(q.id)}</div>
+    ${state.scope===-1?`<div class="source">${chapters[q.chapter]} · 第 ${q.num} 题</div>`:''}
+    <h2 class="stem" id="currentStem">${original&&state.scope!==-1?`<span class="num">${q.num}.</span>`:''}${q.text}</h2>
     <div class="options ${type(q)}" role="group" aria-labelledby="currentStem">${buttons}</div>
     ${feedback}
     <div class="foot">
-      <button class="quiet" data-action="${answer?'redo':'peek'}">${icon(answer?'retry':peek?'hide':'eye')}${answer?'再做一次':peek?'收起答案':'查看答案'}</button>
+      ${pending?'<span class="pendingHint">暂不判分</span>':`<button class="quiet" data-action="${answer?'redo':'peek'}">${icon(answer?'retry':peek?'hide':'eye')}${answer?'再做一次':peek?'收起答案':'查看答案'}</button>`}
       <div class="navBtns">
         <button class="btn before" data-action="before" ${position===1?'disabled':''}>${icon('prev')}上一题</button>
         ${submit&&choice?'<button class="btn main" data-action="submit">提交答案</button>':`<button class="btn main" data-action="next">${submit?'跳过':last?'查看结果':'下一题'}${icon('next')}</button>`}
@@ -563,7 +823,7 @@ function step(delta){
   else if(n>=0)moveTo(group[n]);
 }
 function submit(value){
-  if(!value||peek||(!redo&&run.answers[run.at]))return;
+  if(!byId(run.at)?.answer||!value||peek||(!redo&&run.answers[run.at]))return;
   const id=run.at,correct=value===byId(id).answer;
   run.answers[id]=value;
   state.main.answers[id]=value;
@@ -580,7 +840,11 @@ function submit(value){
 function select(l){
   const q=byId(run.at);
   if(!q||peek||(!redo&&run.answers[q.id])||!q.options[l.charCodeAt(0)-65])return;
-  if(type(q)!=='multi')return submit(l);
+  if(type(q)!=='multi'){
+    if(q.answer)return submit(l);
+    run.drafts[q.id]=run.drafts[q.id]===l?'':l;
+    persist();render();return;
+  }
   const draft=run.drafts[q.id]||'';
   run.drafts[q.id]=draft.includes(l)?draft.replace(l,''):[...draft,l].sort().join('');
   persist();render();
@@ -588,13 +852,16 @@ function select(l){
 function go(target,id){
   if(popup.open)popup.close();
   page=target;resetView();
+  if(id&&!poolIds().includes(id)){
+    saveView();loadView(byId(id).chapter);reviewType='all';reviewQuery='';
+  }
   if(page==='practice'){
     run=state.main;
     if(id){
       if(!list().includes(id))run.filter='all';
       run.at=id;
     }
-  }else if(page!=='review')run=newRun([...state[page]].sort((a,b)=>a-b));
+  }else if(page!=='review')run=newRun(here(state[page]));
   persist();render();window.scrollTo(0,0);
 }
 function restart(){
@@ -612,21 +879,21 @@ function results(){
   const group=list(),s=stats(group);
   const earned=group.reduce((p,id)=>p+(run.answers[id]===byId(id).answer?points(byId(id)):0),0);
   const total=group.reduce((p,id)=>p+points(byId(id)),0);
-  dialog('练习结果',`<p>本组共 ${s.total} 题，已答 ${s.done} 题，得分 <strong>${earned} / ${total}</strong>。</p>
-    <div class="result"><div><b>${s.right}</b>答对</div><div><b>${s.wrong}</b>答错</div><div><b>${s.left}</b>未答</div></div>
-    <p>${s.done?`已答题正确率 ${Math.round(100*s.right/s.done)}%。`:''}${s.left?'还有未作答的题目。':s.wrong?'错题已收录，可集中重练。':'全部答对，练习完成！'}</p>
-    <div class="popupBtns"><button class="btn" data-action="restart">重新练习</button>${state.wrong.length?'<button class="btn flat" data-go="wrong">重练错题</button>':''}${s.left?'<button class="btn main" data-action="remain">继续未答</button>':'<button class="btn main" data-go="review">背题速览</button>'}</div>`);
+  dialog('练习结果',`<p>本组共 ${group.length} 题${s.pending?`，其中 ${s.pending} 题待核实，暂不计分`:''}。${s.total?`已答 ${s.done} 道计分题，得分 <strong>${earned} / ${total}</strong>。`:''}</p>
+    ${s.total?`<div class="result"><div><b>${s.right}</b>答对</div><div><b>${s.wrong}</b>答错</div><div><b>${s.left}</b>未答</div></div>
+    <p>${s.done?`已答题正确率 ${Math.round(100*s.right/s.done)}%。`:''}${s.left?'还有未作答的题目。':s.wrong?'错题已收录，可集中重练。':'计分题全部答对，练习完成！'}</p>`:''}
+    <div class="popupBtns"><button class="btn" data-action="restart">重新练习</button>${here(state.wrong).length?'<button class="btn flat" data-go="wrong">重练错题</button>':''}${s.left?'<button class="btn main" data-action="remain">继续未答</button>':'<button class="btn main" data-go="review">背题速览</button>'}</div>`);
 }
 function match(q,query){
   const raw=query.trim();
   if(!raw)return true;
-  if(/^\d{1,2}$/.test(raw)&&Number(raw)>0&&Number(raw)<=ids.length)return q.id===Number(raw);
+  if(/^\d{1,2}$/.test(raw)&&Number(raw)>0&&Number(raw)<=50)return q.num===Number(raw);
   const haystack=[q.text,...q.options].join('').replace(/\s+/g,'').toLowerCase();
   return raw.toLowerCase().split(/\s+/).every(part=>haystack.includes(part));
 }
 function review(){
   $('review').innerHTML=`<div class="reviewTools">
-    <div class="reviewFilters">${Object.entries({...labels,all:'全部',alt:'解析分歧'}).map(([k,label])=>`<button data-filter="${k}" aria-pressed="${reviewType===k}" class="${reviewType===k?'on':''}">${label}</button>`).join('')}</div>
+    <div class="reviewFilters">${Object.entries({...labels,all:'全部',alt:'解析分歧',pending:'待核实'}).filter(([k])=>k==='pending'?poolIds().some(id=>!byId(id).answer):k!=='alt'||poolIds().some(id=>byId(id).alt)).map(([k,label])=>`<button data-filter="${k}" aria-pressed="${reviewType===k}" class="${reviewType===k?'on':''}">${label}</button>`).join('')}</div>
     <label class="searchbox">${icon('search')}<input type="search" id="reviewQuery" aria-label="筛选题目" placeholder="搜索题号、题干或选项"></label>
     </div>
     <div class="reviewHead"><h2 id="reviewCount"></h2><div class="reviewBtn"><button class="quiet print" data-action="print">${icon('print')}打印</button><button class="quiet" data-action="showAll">${icon(showAll?'hide':'eye')}${showAll?'隐藏全部答案':'显示全部答案'}</button></div></div>
@@ -635,20 +902,21 @@ function review(){
   reviewList();
 }
 function card(q){
-  const show=showAll!==revealed.has(q.id);
+  const show=q.answer&&showAll!==revealed.has(q.id);
   return `<article class="panel reviewItem" id="card-${q.id}">
-    <div class="row"><div class="qmeta"><span class="type ${type(q)}">${labels[type(q)]}</span>第 ${q.id} 题${q.alt?'<span class="noteTag">解析分歧</span>':''}</div>
-    <div class="inline">${favBtn(q.id)}<button class="quiet goTo" data-open="${q.id}" aria-label="练习第 ${q.id} 题"><span>去练习</span>${icon('next')}</button></div></div>
+    <div class="row"><div class="qmeta"><span class="type ${type(q)}">${labels[type(q)]}</span>第 ${q.num} 题${q.alt?'<span class="noteTag">解析分歧</span>':!q.answer?'<span class="noteTag">待核实</span>':''}</div>
+    <div class="inline">${favBtn(q.id)}<button class="quiet goTo" data-open="${q.id}" aria-label="练习${chapters[q.chapter]}第 ${q.num} 题"><span>去练习</span>${icon('next')}</button></div></div>
+    ${state.scope===-1?`<div class="source">${chapters[q.chapter]}</div>`:''}
     <h3>${q.text}</h3>
     <div class="miniOptions">${q.options.map((o,i)=>`<div class="${show&&q.answer.includes(letter(i))?'chosen':''}"><b>${letter(i)}</b>${o}</div>`).join('')}</div>
-    <div class="answerLine"><div class="row">
-    ${show?`<strong class="answerText">正确答案　${q.answer}${type(q)==='tf'?'（'+q.options[q.answer==='A'?0:1]+'）':''}</strong>`:'<span></span>'}
+    <div class="answerLine">${!q.answer?'<span class="pendingHint">录屏中未显示正确答案，本题暂不判分。</span>':`<div class="row">
+    ${show?`<strong class="answerText">正确答案　${answerText(q)}</strong>`:'<span></span>'}
     <button class="quiet reveal" data-reveal="${q.id}" aria-expanded="${show}">${icon(show?'hide':'eye')}${show?'隐藏答案':'查看答案'}</button>
-    </div>${show?formatDiff(q):''}</div>
+    </div>${show?formatDiff(q):''}`}</div>
   </article>`;
 }
 function reviewList(){
-  const pool=questions.filter(q=>(reviewType==='all'||type(q)===reviewType||(reviewType==='alt'&&q.alt))&&match(q,reviewQuery));
+  const pool=poolIds().map(byId).filter(q=>(reviewType==='all'||type(q)===reviewType||(reviewType==='alt'&&q.alt)||(reviewType==='pending'&&!q.answer))&&match(q,reviewQuery));
   $('reviewCount').textContent=`共 ${pool.length} 题`;
   $('reviewList').innerHTML=pool.length?pool.map(card).join(''):`<div class="panel empty">${icon('search')}<h2>未找到匹配的题目</h2><button class="btn" data-action="clear">清除筛选</button></div>`;
 }
@@ -658,12 +926,12 @@ function dialog(title,content){
   popup.scrollTop=0;
 }
 function search(){
-  dialog('搜索题目',`<label class="searchbox">${icon('search')}<input id="query" type="search" placeholder="输入题号、题干或选项" autocomplete="off" aria-label="搜索题号、题干或选项"></label><div id="matches"></div>`);
+  dialog('搜索全部章节',`<label class="searchbox">${icon('search')}<input id="query" type="search" placeholder="输入题号、题干或选项" autocomplete="off" aria-label="搜索题号、题干或选项"></label><div id="matches"></div>`);
   $('query').focus();searchResults('');
 }
 function searchResults(query){
-  const pool=questions.filter(q=>match(q,query));
-  $('matches').innerHTML=pool.length?pool.map(q=>`<button data-open="${q.id}"><b>${q.id}</b><span>${q.text}</span></button>`).join(''):'<p>没有找到题目，换个关键词试试。</p>';
+  const pool=pools[-1].map(byId).filter(q=>match(q,query));
+  $('matches').innerHTML=pool.length?pool.map(q=>`<button data-open="${q.id}"><b>${q.num}</b><span><small>${chapters[q.chapter]}${!q.answer?' · 待核实':''}</small>${q.text}</span></button>`).join(''):'<p>没有找到题目，换个关键词试试。</p>';
   $('matches').scrollTop=0;
 }
 function toggleStar(id){
@@ -684,11 +952,11 @@ function toggleStar(id){
 }
 const actions={
   search,submit:()=>submit(run.drafts[run.at]),finish:results,restart,confirm:confirmRestart,close:()=>popup.close(),
-  sheet:()=>dialog('答题卡',`<div class="sheetInside">${sheet(list(),stats(list()),true)}</div>`),
+  sheet:()=>{dialog('答题卡',`<div class="sheetInside">${sheet(list(),stats(list()),true)}</div>`);centerSheet(popup)},
   before:()=>step(-1),next:()=>step(1),
-  peek:()=>{peek=!peek;render();if(peek)document.querySelector('.feedback')?.scrollIntoView({block:'nearest'})},
+  peek:()=>{if(!byId(run.at).answer)return;peek=!peek;render();if(peek)document.querySelector('.feedback')?.scrollIntoView({block:'nearest'})},
   redo:()=>{redo=true;peek=false;delete run.drafts[run.at];render()},
-  remain:()=>{popup.close();moveTo(list().find(id=>!run.answers[id]))},
+  remain:()=>{popup.close();moveTo(list().find(id=>byId(id).answer&&!run.answers[id]))},
   showAll:()=>{showAll=!showAll;revealed.clear();review()},
   clear:()=>{reviewType='all';reviewQuery='';review()},
   print:()=>window.print(),
@@ -704,6 +972,7 @@ document.addEventListener('click',e=>{
   if(!b||b.disabled||b.getAttribute('aria-disabled')==='true')return;
   const d=b.dataset;
   if(d.go){e.preventDefault();go(d.go)}
+  else if(d.scope!==undefined)switchChapter(Number(d.scope));
   else if(d.action)actions[d.action]();
   else if(d.open)go('practice',Number(d.open));
   else if(d.star)toggleStar(Number(d.star));
@@ -728,6 +997,7 @@ document.addEventListener('click',e=>{
   }
 });
 document.addEventListener('change',e=>{
+  if(e.target.id==='scopeFilter')return switchChapter(Number(e.target.value));
   if(e.target.id!=='typeFilter')return;
   run.filter=e.target.value;
   const group=list();
@@ -752,16 +1022,19 @@ document.addEventListener('keydown',e=>{
   if(e.key==='/'){e.preventDefault();search();return}
   if(page==='review'||!run.at)return;
   const k=e.key.toUpperCase();
-  if(/^[1-5A-E]$/.test(k)){e.preventDefault();select(Number(k)?letter(Number(k)-1):k)}
+  if(/^[1-6A-F]$/.test(k)){e.preventDefault();select(Number(k)?letter(Number(k)-1):k)}
   else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
   else if(e.key==='Enter'&&!e.target.closest('button,a')){
     e.preventDefault();
-    if((!redo&&run.answers[run.at])||peek)step(1);
+    if(!byId(run.at).answer||(!redo&&run.answers[run.at])||peek)step(1);
     else if(run.drafts[run.at])submit(run.drafts[run.at]);
   }
 });
 $('contour').innerHTML=Array.from({length:16},(_,i)=>`<path d="M ${195+i*11} -30 C${191+i*13} 16 ${490+i*3} 21 ${401+i*10} 102 S${470+i*8} 144 ${478+i*9} 180"/>`).join('');
 persist();render();
+
+
+
 </script>
 </body>
 </html>
